@@ -45,7 +45,7 @@ export default function TrendSection() {
           <div className="mt-8 border-t border-oep-line-light pt-6">
             <TrendChart anual={data.anual} trimestral={data.trimestral} />
             <p className="mt-4 font-mono text-[11px] text-white/45">
-              Fuente: SEA. Cálculos OEP. Cohortes de presentación; 2026 incluye solo T1–{CORTE.periodo.slice(-1)}. Medianas con ambas fechas; «—» indica muestra insuficiente.
+              Fuente: SEA. Cálculos OEP. Cohortes de presentación; {CORTE.rango.slice(-4)} incluye hasta el {CORTE.fecha} y la serie trimestral solo trimestres completos. Medianas con ambas fechas; «—» indica muestra insuficiente.
             </p>
           </div>
         ) : (

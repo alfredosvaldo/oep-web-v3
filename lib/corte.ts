@@ -1,14 +1,9 @@
 /**
- * Corte de datos del sitio. Se cambia UNA vez por trimestre, junto con scripts/build-data.mjs
- * (que lee la base depurada de los informes) y las aserciones de build-data.mjs / check-atlas.mjs.
+ * Corte de datos del sitio: lo genera scripts/build-data.mjs con la base mensual (lib/corte.generated.json).
+ * `periodo` es el último trimestre COMPLETO; `fecha` es el corte de la base. Los informes siguen su propio trimestre.
  */
-export const CORTE = {
-  periodo: '2026-T3',
-  rango: '1993–2026-T3',
-  fecha: '30.09.2026',
-  expedientes: '26.695',
-  inversionBn: '0,87',
-} as const;
+import corte from './corte.generated.json';
+export const CORTE = corte as { periodo: string; rango: string; fecha: string; expedientes: string; inversionBn: string };
 
 /** '2026-T3' → '2026-T2' (y '2026-T1' → '2025-T4'). */
 export function periodoPrevio(periodo: string): string {

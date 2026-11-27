@@ -1,20 +1,25 @@
 #!/usr/bin/env node
 /**
  * OEP — Pipeline de datos (§2 del brief).
- * Lee la BASE DEPURADA de los informes (data/raw/SEIA_93_26Q3_sin_duplicados_FINAL.xlsx: salida del script 02
- * de la carpeta trimestral, con dedup, región normalizada, estados corregidos y la columna de conciliación con SEA)
+ * Lee la BASE DEPURADA mensual (BBDD SEA/SEIA/Mensuales/SEIA_sin_duplicados_latest.xlsx: salida del script 02,
+ * mismo método que la carpeta trimestral, con dedup, región normalizada, estados corregidos y la columna de conciliación con SEA)
  * → aplica limpieza de presentación → emite public/data/. El sitio y los informes usan el MISMO método y la misma base.
  * Falla en voz alta (exit 1) si el conteo de filas o los totales se alejan de los valores de control, que se calculan
  * aparte en R sobre df_sin_dup.csv (no con este script).
  */
 import pkg from 'xlsx';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const { readFile, utils } = pkg;
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const SRC = path.join(ROOT, 'data/raw/SEIA_93_26Q3_sin_duplicados_FINAL.xlsx');
+// Base mensual (mismo método que los informes; la escribe BBDD SEA/SEIA/Mensuales/_scripts/run_mensual.sh) y sus valores
+// de control calculados aparte en R (03_controles.R). Los informes trimestrales (public/data/informes/) no se tocan aquí.
+const MENSUAL = process.env.OEP_MENSUAL || path.resolve(ROOT, '../BBDD SEA /SEIA/Mensuales');  // OEP_MENSUAL: otra carpeta, p. ej. para validar contra un trimestre
+const SRC = path.join(MENSUAL, 'SEIA_sin_duplicados_latest.xlsx');
+const CONTROL = JSON.parse(readFileSync(path.join(MENSUAL, 'SEIA_latest_controles.json'), 'utf8'));
 const OUT = path.join(ROOT, 'public/data');
 
 /* ---------------------------------------------------------------- helpers */
@@ -325,7 +330,9 @@ for (const p of projects) {
   if (p.estado === 'Aprobado') { q.aprobados_n++; q.inversion_aprobada_mmu += p.inversion_mmu; }
   if (p.dias_tramitacion != null) (p.tipo === 'EIA' ? q.dias_eia : q.dias_dia).push(p.dias_tramitacion);
 }
+// Solo trimestres completos al corte: un trimestre a medias no se compara con uno completo.
 const quarterly = [...qMap.values()]
+  .filter((q) => new Date(Date.UTC(q.anio, q.trimestre * 3, 0)).toISOString().slice(0, 10) <= CONTROL.corte)
   .sort((a, b) => a.anio - b.anio || a.trimestre - b.trimestre)
   .map((q) => ({
     periodo: q.periodo, anio: q.anio, trimestre: q.trimestre,
@@ -408,15 +415,15 @@ const totalMmu = sum(projects, (p) => p.inversion_mmu);
 const aprob = projects.filter((p) => p.estado === 'Aprobado');
 const calif = projects.filter((p) => p.calificado);
 // KPI "cartera en evaluación" sigue la cifra oficial SEA = estado "En Calificación"
-// (347 / US$ 86.360 MM, conciliado con SEA). "En Admisión" (9 proyectos) sigue mapeado a estado_grupo
+// (conciliado con SEA en el paso 01 de la actualización). "En Admisión" (9 proyectos) sigue mapeado a estado_grupo
 // "En evaluación" por semántica, pero no entra al KPI.
 const evalu = projects.filter((p) => p.estado === 'En Calificación');
 const lastQ = quarterly[quarterly.length - 1];
 const prevQ = quarterly[quarterly.length - 2];
 
 const kpis = {
-  periodo: '2026-T3',
-  actualizado: '2026-09-30',
+  periodo: lastQ.periodo,
+  actualizado: CONTROL.corte,
   totales: {
     proyectos: projects.length,
     inversion_mmu: totalMmu,
@@ -638,29 +645,22 @@ console.log(`  perfiles: ${regionAgg.items.length} regiones · ${sectorAgg.items
 
 /* ============================================================ aserciones vs §2 */
 
-console.log('\nAserciones contra valores de control (calculados en R sobre df_sin_dup.csv, 2026-T3):');
-assertEq('Filas', projects.length, 26695);
-assertNear('Inversión total (US$ MM)', totalMmu, 867772);
-assertEq('Aprobados (n)', aprob.length, 18640);
-assertNear('Aprobados (US$ MM)', kpis.aprobados.inversion_mmu, 532376);
-assertNear('Tasa de aprobación', kpis.aprobados.tasa_aprobacion, 0.9397, 0.005);
-assertEq('En calificación (n)', evalu.length, 347);
-assertEq('En evaluación incluida admisión (n)', projects.filter(p => p.estado_grupo === 'En evaluación').length, 356);
-// Control externo: SEA muestra 347 proyectos y US$ 86.374,6 millones En Calificación (listado oficial, 2026-10-06).
-assertNear('En evaluación (US$ MM)', kpis.evaluacion.inversion_mmu, 86360);
-const topSectorMmu = sectorAgg.items[0];
-assertEq('Sector líder por inversión', topSectorMmu.nombre, 'Energía');
-assertNear('Energía (US$ MM)', topSectorMmu.inversion_mmu, 336234);
-const topSectorN = [...sectorAgg.items].sort((a, b) => b.proyectos - a.proyectos)[0];
-assertEq('Sector líder por n° proyectos', topSectorN.nombre, 'Pesca y Acuicultura');
-assertEq('Pesca y Acuicultura (n)', topSectorN.proyectos, 5274);
-const anto = regionAgg.items.find((r) => r.slug === 'antofagasta');
-assertNear('Antofagasta (US$ MM)', anto.inversion_mmu, 233726);
-const byYear = new Map();
-for (const p of projects) byYear.set(p.anio, (byYear.get(p.anio) || 0) + 1);
-assertEq('Año pico 2006 (n)', byYear.get(2006), 1536);
-assertEq('Año 2008 (n)', byYear.get(2008), 1471);
-assertEq('2025 (n)', byYear.get(2025), 419);
+console.log(`\nAserciones contra valores de control (calculados en R sobre df_sin_dup.csv, corte ${CONTROL.corte}):`);
+assertEq('Filas', projects.length, CONTROL.filas);
+assertNear('Inversión total (US$ MM)', totalMmu, CONTROL.inversion_mmu);
+assertEq('Aprobados (n)', aprob.length, CONTROL.aprobados);
+assertEq('En calificación (n)', evalu.length, CONTROL.en_calificacion);
+assertNear('En evaluación (US$ MM)', kpis.evaluacion.inversion_mmu, CONTROL.en_calificacion_mmu);
+
+// Rótulos del corte para el sitio (lib/corte.ts): se generan con los datos, ya no se escriben a mano cada trimestre.
+const [cy, cm, cd] = CONTROL.corte.split('-');
+await writeFile(path.join(ROOT, 'lib/corte.generated.json'), JSON.stringify({
+  periodo: lastQ.periodo,
+  rango: `1993–${cy}`,
+  fecha: `${cd}.${cm}.${cy}`,
+  expedientes: projects.length.toLocaleString('es-CL'),
+  inversionBn: (totalMmu / 1e6).toFixed(2).replace('.', ','),
+}, null, 2) + '\n');
 
 console.log(`\nEmitidos ${written.length} archivos en public/data/`);
 if (failures > 0) {

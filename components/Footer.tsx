@@ -14,6 +14,9 @@ export default function Footer() {
             <p className="mt-3 max-w-sm text-[14px] leading-6 text-oep-ink/70">
               Observatorio Económico de Permisos.
             </p>
+            <a href="/encuesta/" className="mt-3 inline-block text-[14px] text-oep-ink/70 underline decoration-oep-line underline-offset-4 hover:text-oep-ink">
+              Panel de Expertos
+            </a>
           </div>
           <div className="text-[14px] leading-6">
             <p className="oep-label text-oep-ink/55">Fuente</p>
@@ -23,7 +26,7 @@ export default function Footer() {
             </p>
           </div>
           <a
-            href="https://paribus.cl"
+            href="https://paribus.cl/es"
             target="_blank"
             rel="noopener"
             className="flex items-center gap-4 text-[14px] leading-6 text-oep-ink/70 transition hover:text-oep-ink md:justify-end"

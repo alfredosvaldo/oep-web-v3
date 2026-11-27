@@ -106,6 +106,14 @@ const BLOQUES: { titulo: string; cuerpo: React.ReactNode }[] = [
         Con la base depurada de los informes, <code className="font-mono text-[13px]">npm run build:data</code>{' '}
         regenera los 550 archivos de datos en segundos. Geografía de referencia: Natural Earth
         (dominio público).
+        <br />
+        <br />
+        Integrantes del Panel de Expertos: las bases de cada informe y sus versiones actualizadas
+        están disponibles en Excel en{' '}
+        <a className="underline" href="https://descargas.oep-chile.com" rel="noopener">
+          descargas.oep-chile.com
+        </a>{' '}
+        (acceso con correo autorizado).
       </>
     ),
   },

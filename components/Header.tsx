@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LogoLockup } from '@/components/Logo';
+import { LogoLockup, ParibusCredit } from '@/components/Logo';
 import { CORTE } from '@/lib/corte';
 
 const NAV = [
@@ -10,6 +10,7 @@ const NAV = [
   { href: '/perfiles/', label: 'Actores y territorio' },
   { href: '/noticias/', label: 'Noticias' },
   { href: '/informes/', label: 'Informes' },
+  { href: '/encuesta/', label: 'Panel de Expertos' },
   { href: '/datos-metodologia/', label: 'Datos y metodología' },
 ];
 
@@ -42,7 +43,7 @@ export default function Header() {
           })}
         </nav>
         <span className="hidden whitespace-nowrap font-mono text-[11px] tracking-wide text-oep-ink/55 xl:inline">
-          1993–2026 · {CORTE.periodo.slice(-2)}
+          {CORTE.rango} · {CORTE.fecha}
         </span>
 
         {/* Menú compacto: sin librería, <details> nativo */}
@@ -71,6 +72,7 @@ export default function Header() {
             </ul>
           </nav>
         </details>
+        <ParibusCredit />
       </div>
     </header>
   );

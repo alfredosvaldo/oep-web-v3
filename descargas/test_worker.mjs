@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import worker from './worker.js';
+const enc = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', publicKey)), kid: 'k1' };
+globalThis.fetch = async (u) => { assert.equal(String(u), 'https://oep.cloudflareaccess.com/cdn-cgi/access/certs'); return new Response(JSON.stringify({ keys: [jwk] })); };
+async function jwt(claims, key = privateKey) {
+  const h = enc({ alg: 'RS256', kid: 'k1' }), p = enc({ iss: 'https://oep.cloudflareaccess.com', aud: ['AUD1'], exp: Date.now() / 1000 + 600, email: 'jorge@x.cl', ...claims });
+  const sig = Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${h}.${p}`))).toString('base64url');
+  return `${h}.${p}.${sig}`;
+}
+const manifest = [{ key: 'informe/2026-t3/seia_proyectos_2026-t3.xlsx', line: 'informe', informe: 'Informe 2026-T3', title: 'SEIA: proyectos', desc: 'x', corte: '2026-09-30', rows: 1, bytes: 8 }, { key: 'actualizado/seia_proyectos.xlsx', line: 'actualizado', informe: null, title: 'SEIA: proyectos', desc: 'y', corte: '2026-11-18', rows: 1, bytes: 8 }];
+const store = { 'manifest.json': JSON.stringify(manifest), [manifest[0].key]: 'XLSXDATA' };
+const env = { ACCESS_TEAM: 'oep', ACCESS_AUD: 'AUD1', FILES: { get: async (k) => (k in store ? { body: store[k], size: store[k].length, json: async () => JSON.parse(store[k]) } : null) } };
+const req = async (path, token) => worker.fetch(new Request('https://descargas.oep-chile.com' + path, { headers: token ? { 'Cf-Access-Jwt-Assertion': token } : {} }), env);
+const good = await jwt({});
+assert.equal((await req('/')).status, 403, 'sin JWT');
+assert.equal((await req('/', await jwt({ aud: ['OTRA'] }))).status, 403, 'aud incorrecta');
+assert.equal((await req('/', await jwt({ exp: 1 }))).status, 403, 'expirado');
+const other = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign']);
+assert.equal((await req('/', await jwt({}, other.privateKey))).status, 403, 'firma falsa');
+const home = await req('/', good); const html = await home.text();
+assert.equal(home.status, 200); assert.match(html, /Bases del Informe 2026-T3/); assert.match(html, /Bases actualizadas/); assert.match(html, /jorge@x\.cl/);
+assert.ok(html.indexOf('Bases del Informe') < html.indexOf('Bases actualizadas'));
+assert.equal((await req('/f/' + encodeURIComponent('../secret.xlsx'), good)).status, 404, 'fuera del manifest');
+assert.equal((await req('/f/manifest.json', good)).status, 404, 'manifest no descargable');
+const dl = await req('/f/' + encodeURIComponent(manifest[0].key), good);
+assert.equal(dl.status, 200); assert.match(dl.headers.get('content-disposition'), /attachment; filename=".*_corte_\d{4}-\d{2}-\d{2}\.xlsx"/);
+assert.equal(dl.headers.get('cache-control'), 'private, no-store'); assert.equal(await dl.text(), 'XLSXDATA');
+console.log('worker OK: 403 x4, página con dos líneas, allow-list, headers de descarga');
