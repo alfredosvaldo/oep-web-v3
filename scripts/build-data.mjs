@@ -198,6 +198,8 @@ for (const r of raw) {
   const reabierto = String(r.en_calificacion_al_corte).toUpperCase() === 'TRUE' && estado !== 'En Calificación' && estado !== 'En Admisión';
   if (reabierto) estado = 'En Calificación'; // mientras está reabierto no tiene fecha de calificación vigente
   const grupo = ESTADO_GRUPO[estado];
+  // Sin resolución (en evaluación o reabierto) no hay fecha ni duración, aunque SEA ya traiga Fecha Calificación (p. ej. votada sin RCA).
+  const sinResolucion = grupo === 'En evaluación';
   if (!fp) throw new Error(`fecha_presentacion inválida en fila: ${JSON.stringify(r.nombre)}`);
   if (!grupo) throw new Error(`estado sin mapear: ${JSON.stringify(r.estado)}`);
 
@@ -224,8 +226,8 @@ for (const r of raw) {
     trimestre: Math.floor(fp.getUTCMonth() / 3) + 1,
     estado,
     estado_grupo: grupo,
-    fecha_calificacion: fc && !reabierto ? iso(fc) : null,
-    dias_tramitacion: fc && !reabierto ? Math.round(Number(r.fecha_calificacion) - Number(r.fecha_presentacion)) : null,
+    fecha_calificacion: fc && !sinResolucion ? iso(fc) : null,
+    dias_tramitacion: fc && !sinResolucion ? Math.round(Number(r.fecha_calificacion) - Number(r.fecha_presentacion)) : null,
     calificado: estado === 'Aprobado' || estado === 'Rechazado',
     sector: String(r.sector_productivo ?? '').trim(),
     coords: cleanCoords(r.latitud_punto_representativo, r.longitud_punto_representativo),
