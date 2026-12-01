@@ -1,26 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { LATEST_REPORT } from '@/lib/informes';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function Hero() {
   const video = useRef<HTMLVideoElement>(null);
   const section = useRef<HTMLElement>(null);
-  const [motionAllowed, setMotionAllowed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setMotionAllowed(!preference.matches);
-    sync();
-    preference.addEventListener('change', sync);
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     if (section.current) observer.observe(section.current);
     return () => {
-      preference.removeEventListener('change', sync);
       observer.disconnect();
     };
   }, []);
@@ -29,21 +25,22 @@ export default function Hero() {
     const element = video.current;
     if (!element) return;
     element.playbackRate = 0.65;
-    if (motionAllowed && !paused && visible) {
+    // ponytail: plays regardless of prefers-reduced-motion (owner's call); pause button stays
+    if (!paused && visible) {
       element.play().catch(() => setPlaying(false));
     } else {
       element.pause();
     }
-  }, [motionAllowed, paused, visible]);
+  }, [paused, visible]);
 
   return (
     <section className="film-hero" ref={section} aria-labelledby="hero-title">
       <div className="film-hero-media" aria-hidden="true">
         <img src={`${BASE}/media/chile-hero-poster.jpg`} alt="" className="film-hero-poster" />
-        {motionAllowed && (
-          <video
+        <video
             ref={video}
             className="film-hero-video"
+            autoPlay
             muted
             loop
             playsInline
@@ -55,10 +52,10 @@ export default function Hero() {
           >
             <source src={`${BASE}/media/chile-hero.mp4`} type="video/mp4" />
           </video>
-        )}
       </div>
       <div className="film-hero-inner">
         <div className="film-hero-copy">
+          <Link href={`/informes/${LATEST_REPORT.slug}/`} className="hero-report-link">Nuevo informe trimestral · {LATEST_REPORT.periodo} <span aria-hidden="true">→</span></Link>
           <h1 id="hero-title">
             <span>Tres décadas de permisos,</span>
             <span>tiempos,</span>
@@ -73,8 +70,7 @@ export default function Hero() {
           </form>
           <a className="quiet-map-link" href="#mapa">Explorar el mapa ↓</a>
         </div>
-        {motionAllowed && (
-          <button
+        <button
             className="film-motion-control"
             onClick={() => {
               if (playing) setPaused(true);
@@ -89,7 +85,6 @@ export default function Hero() {
             <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>
             {playing ? 'Pausar' : 'Reproducir'}
           </button>
-        )}
       </div>
     </section>
   );

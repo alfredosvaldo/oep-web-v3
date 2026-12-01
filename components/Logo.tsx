@@ -39,4 +39,29 @@ export function LogoLockup({ className = '' }: { className?: string }) {
   );
 }
 
+/** "Una iniciativa de" + sello y wordmark de Paribus (geometría de Paribus/components/BrandSeal.tsx). */
+export function ParibusCredit() {
+  return (
+    <a
+      href="https://paribus.cl/es"
+      target="_blank"
+      rel="noopener"
+      aria-label="Una iniciativa de Paribus"
+      className="hidden shrink-0 items-center gap-2 border-l border-oep-line pl-5 sm:flex"
+    >
+      <span className="text-[9px] font-semibold uppercase leading-tight tracking-[0.14em] text-oep-ink/55">
+        Una iniciativa de
+      </span>
+      <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
+        <rect x="3.4" y="3.4" width="33.2" height="33.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <line x1="9.2" y1="31.1" x2="31.4" y2="9.4" stroke="currentColor" strokeWidth="2.15" />
+        {[[10.9,25.4],[11.7,31.8],[16.7,18.5],[17,25],[23.6,19.4],[24.3,14.2],[30.7,14.2]].map(([x,y]) => (
+          <circle key={`${x}${y}`} cx={x} cy={y} r="1.4" fill="currentColor" />
+        ))}
+      </svg>
+      <span className="text-[17px] font-semibold leading-none tracking-tight">paribus</span>
+    </a>
+  );
+}
+
 export default Logo;

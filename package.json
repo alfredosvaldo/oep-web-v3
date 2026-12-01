@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "npm run build:data && npm run check:atlas && next build",
-    "build:data": "node scripts/build-data.mjs",
+    "build:data": "node scripts/build-data.mjs && node scripts/build-encuestas.mjs",
     "start": "npx serve out",
     "check:atlas": "node scripts/check-atlas.mjs"
   },
