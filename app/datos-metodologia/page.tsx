@@ -8,6 +8,12 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import { CORTE } from '@/lib/corte';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Datos y metodología',
+  description: 'Fuentes, depuración y reglas del OEP para la base del SEIA: deduplicación, estados al corte, inversión declarada, tiempos de tramitación y descargas.',
+};
 
 const BLOQUES: { titulo: string; cuerpo: React.ReactNode }[] = [
   {
