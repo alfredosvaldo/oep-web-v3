@@ -1,0 +1,62 @@
+pregunta,texto,respuesta,n
+q1,"En los últimos seis meses, el clima general de inversión en Chile ha mejorado.",Totalmente en desacuerdo,0
+q1,"En los últimos seis meses, el clima general de inversión en Chile ha mejorado.",En desacuerdo,1
+q1,"En los últimos seis meses, el clima general de inversión en Chile ha mejorado.",Ni de acuerdo ni en desacuerdo,2
+q1,"En los últimos seis meses, el clima general de inversión en Chile ha mejorado.",De acuerdo,6
+q1,"En los últimos seis meses, el clima general de inversión en Chile ha mejorado.",Totalmente de acuerdo,3
+q2,El sistema de permisos y autorizaciones sectoriales en Chile contenido en la nueva Ley 21.770 LMAS (Sept. 2025) permite planificar inversiones a mediano plazo con un grado de certeza razonable,Totalmente en desacuerdo,0
+q2,El sistema de permisos y autorizaciones sectoriales en Chile contenido en la nueva Ley 21.770 LMAS (Sept. 2025) permite planificar inversiones a mediano plazo con un grado de certeza razonable,En desacuerdo,2
+q2,El sistema de permisos y autorizaciones sectoriales en Chile contenido en la nueva Ley 21.770 LMAS (Sept. 2025) permite planificar inversiones a mediano plazo con un grado de certeza razonable,Ni de acuerdo ni en desacuerdo,6
+q2,El sistema de permisos y autorizaciones sectoriales en Chile contenido en la nueva Ley 21.770 LMAS (Sept. 2025) permite planificar inversiones a mediano plazo con un grado de certeza razonable,De acuerdo,3
+q2,El sistema de permisos y autorizaciones sectoriales en Chile contenido en la nueva Ley 21.770 LMAS (Sept. 2025) permite planificar inversiones a mediano plazo con un grado de certeza razonable,Totalmente de acuerdo,1
+q3,"En los últimos seis meses, la brecha entre anuncios de inversión y ejecución efectiva de proyectos se ha reducido.",Totalmente en desacuerdo,0
+q3,"En los últimos seis meses, la brecha entre anuncios de inversión y ejecución efectiva de proyectos se ha reducido.",En desacuerdo,3
+q3,"En los últimos seis meses, la brecha entre anuncios de inversión y ejecución efectiva de proyectos se ha reducido.",Ni de acuerdo ni en desacuerdo,7
+q3,"En los últimos seis meses, la brecha entre anuncios de inversión y ejecución efectiva de proyectos se ha reducido.",De acuerdo,2
+q3,"En los últimos seis meses, la brecha entre anuncios de inversión y ejecución efectiva de proyectos se ha reducido.",Totalmente de acuerdo,0
+q4,La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.,Totalmente en desacuerdo,1
+q4,La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.,En desacuerdo,2
+q4,La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.,Ni de acuerdo ni en desacuerdo,4
+q4,La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.,De acuerdo,3
+q4,La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.,Totalmente de acuerdo,1
+q4,La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.,Otra,1
+q5,"En el último semestre, ha aumentado la probabilidad de cambios regulatorios que afecten proyectos que actualmente se encuentran “en carpeta”.",Totalmente en desacuerdo,1
+q5,"En el último semestre, ha aumentado la probabilidad de cambios regulatorios que afecten proyectos que actualmente se encuentran “en carpeta”.",En desacuerdo,2
+q5,"En el último semestre, ha aumentado la probabilidad de cambios regulatorios que afecten proyectos que actualmente se encuentran “en carpeta”.",Ni de acuerdo ni en desacuerdo,2
+q5,"En el último semestre, ha aumentado la probabilidad de cambios regulatorios que afecten proyectos que actualmente se encuentran “en carpeta”.",De acuerdo,5
+q5,"En el último semestre, ha aumentado la probabilidad de cambios regulatorios que afecten proyectos que actualmente se encuentran “en carpeta”.",Totalmente de acuerdo,2
+q6,"En los últimos seis meses, la discusión política sobre cómo destrabar proyectos de inversión se ha vuelto más consensuada.",Totalmente en desacuerdo,0
+q6,"En los últimos seis meses, la discusión política sobre cómo destrabar proyectos de inversión se ha vuelto más consensuada.",En desacuerdo,3
+q6,"En los últimos seis meses, la discusión política sobre cómo destrabar proyectos de inversión se ha vuelto más consensuada.",Ni de acuerdo ni en desacuerdo,1
+q6,"En los últimos seis meses, la discusión política sobre cómo destrabar proyectos de inversión se ha vuelto más consensuada.",De acuerdo,5
+q6,"En los últimos seis meses, la discusión política sobre cómo destrabar proyectos de inversión se ha vuelto más consensuada.",Totalmente de acuerdo,3
+q7,La polarización política está aumentando la incertidumbre para decisiones de inversión de largo plazo.,Totalmente en desacuerdo,1
+q7,La polarización política está aumentando la incertidumbre para decisiones de inversión de largo plazo.,En desacuerdo,2
+q7,La polarización política está aumentando la incertidumbre para decisiones de inversión de largo plazo.,Ni de acuerdo ni en desacuerdo,3
+q7,La polarización política está aumentando la incertidumbre para decisiones de inversión de largo plazo.,De acuerdo,5
+q7,La polarización política está aumentando la incertidumbre para decisiones de inversión de largo plazo.,Totalmente de acuerdo,1
+q8,El riesgo de judicialización/controversia institucional es hoy un factor determinante en decisiones de inversión.,Totalmente en desacuerdo,0
+q8,El riesgo de judicialización/controversia institucional es hoy un factor determinante en decisiones de inversión.,En desacuerdo,5
+q8,El riesgo de judicialización/controversia institucional es hoy un factor determinante en decisiones de inversión.,Ni de acuerdo ni en desacuerdo,1
+q8,El riesgo de judicialización/controversia institucional es hoy un factor determinante en decisiones de inversión.,De acuerdo,5
+q8,El riesgo de judicialización/controversia institucional es hoy un factor determinante en decisiones de inversión.,Totalmente de acuerdo,1
+q9,El escenario macro vigente para 2026 sugiere un impulso de inversión más transversal entre sectores que en 2025.,Totalmente en desacuerdo,0
+q9,El escenario macro vigente para 2026 sugiere un impulso de inversión más transversal entre sectores que en 2025.,En desacuerdo,0
+q9,El escenario macro vigente para 2026 sugiere un impulso de inversión más transversal entre sectores que en 2025.,Ni de acuerdo ni en desacuerdo,0
+q9,El escenario macro vigente para 2026 sugiere un impulso de inversión más transversal entre sectores que en 2025.,De acuerdo,9
+q9,El escenario macro vigente para 2026 sugiere un impulso de inversión más transversal entre sectores que en 2025.,Totalmente de acuerdo,3
+q10,"Las medidas administrativas de corto plazo pueden ayudar con el stock de proyectos, sin embargo, las medidas estructurales para mejorar el sistema necesitan un acuerdo más transversal.",Totalmente en desacuerdo,0
+q10,"Las medidas administrativas de corto plazo pueden ayudar con el stock de proyectos, sin embargo, las medidas estructurales para mejorar el sistema necesitan un acuerdo más transversal.",En desacuerdo,0
+q10,"Las medidas administrativas de corto plazo pueden ayudar con el stock de proyectos, sin embargo, las medidas estructurales para mejorar el sistema necesitan un acuerdo más transversal.",Ni de acuerdo ni en desacuerdo,2
+q10,"Las medidas administrativas de corto plazo pueden ayudar con el stock de proyectos, sin embargo, las medidas estructurales para mejorar el sistema necesitan un acuerdo más transversal.",De acuerdo,7
+q10,"Las medidas administrativas de corto plazo pueden ayudar con el stock de proyectos, sin embargo, las medidas estructurales para mejorar el sistema necesitan un acuerdo más transversal.",Totalmente de acuerdo,3
+q11,"Las señales públicas enfocadas en la urgencia de la reactivación económica y el fomento al empleo generan presión sobre la autonomía técnica de los evaluadores del del SEA y de los servicios sectoriales.""",Totalmente en desacuerdo,2
+q11,"Las señales públicas enfocadas en la urgencia de la reactivación económica y el fomento al empleo generan presión sobre la autonomía técnica de los evaluadores del del SEA y de los servicios sectoriales.""",En desacuerdo,2
+q11,"Las señales públicas enfocadas en la urgencia de la reactivación económica y el fomento al empleo generan presión sobre la autonomía técnica de los evaluadores del del SEA y de los servicios sectoriales.""",Ni de acuerdo ni en desacuerdo,1
+q11,"Las señales públicas enfocadas en la urgencia de la reactivación económica y el fomento al empleo generan presión sobre la autonomía técnica de los evaluadores del del SEA y de los servicios sectoriales.""",De acuerdo,5
+q11,"Las señales públicas enfocadas en la urgencia de la reactivación económica y el fomento al empleo generan presión sobre la autonomía técnica de los evaluadores del del SEA y de los servicios sectoriales.""",Totalmente de acuerdo,2
+q12,"Con las herramientas administrativas vigentes, la meta de avanzar en la resolución de proyectos por US$ 16.000 millones actualmente pendientes en la Dirección Ejecutiva del SEA y el Comité de Ministros es realista en el corto plazo.",Totalmente en desacuerdo,2
+q12,"Con las herramientas administrativas vigentes, la meta de avanzar en la resolución de proyectos por US$ 16.000 millones actualmente pendientes en la Dirección Ejecutiva del SEA y el Comité de Ministros es realista en el corto plazo.",En desacuerdo,2
+q12,"Con las herramientas administrativas vigentes, la meta de avanzar en la resolución de proyectos por US$ 16.000 millones actualmente pendientes en la Dirección Ejecutiva del SEA y el Comité de Ministros es realista en el corto plazo.",Ni de acuerdo ni en desacuerdo,0
+q12,"Con las herramientas administrativas vigentes, la meta de avanzar en la resolución de proyectos por US$ 16.000 millones actualmente pendientes en la Dirección Ejecutiva del SEA y el Comité de Ministros es realista en el corto plazo.",De acuerdo,4
+q12,"Con las herramientas administrativas vigentes, la meta de avanzar en la resolución de proyectos por US$ 16.000 millones actualmente pendientes en la Dirección Ejecutiva del SEA y el Comité de Ministros es realista en el corto plazo.",Totalmente de acuerdo,4
