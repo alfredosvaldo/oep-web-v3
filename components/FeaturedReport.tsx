@@ -20,7 +20,7 @@ export default function FeaturedReport() {
           <p className="featured-report__topics">Inversión y grandes proyectos · Tiempos y costos de los permisos · Inicio de obras</p>
           <div className="featured-report__actions">
             <Link href={href} className="featured-report__read">Leer informe <span aria-hidden="true">↗</span></Link>
-            <a href={`${BASE}/informes/OPE-informe-${informe.periodo}.pdf`} className="featured-report__download" download>Descargar PDF <span>17 páginas</span><span aria-hidden="true">↓</span></a>
+            <a href={`${BASE}/informes/OEP-informe-${informe.periodo}.pdf`} className="featured-report__download" download>Descargar PDF <span>17 páginas</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>

@@ -268,7 +268,7 @@ export default function InformeView({ informe }: { informe: Informe }) {
     );
   };
   const indice = [...informe.secciones.map((s) => [s.id, s.kicker.split(' · ')[1]] as const), ['notas', 'Notas metodológicas'] as const];
-  const pdf = `/informes/OPE-informe-${slug.toUpperCase()}.pdf`;
+  const pdf = `/informes/OEP-informe-${slug.toUpperCase()}.pdf`;
 
   return (
     <>

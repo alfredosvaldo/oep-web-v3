@@ -12,6 +12,8 @@ trap 'rm -rf "$TMP"' EXIT
 # GHPAGES=1 usa la raíz si existe public/CNAME; de lo contrario, /oep-web-v3.
 (cd "$ROOT" && GHPAGES=1 npm run build)
 touch "$ROOT/out/.nojekyll"   # evita que Jekyll descarte _next/ al publicar
+# ponytail: copias con el nombre antiguo OPE-informe-*.pdf para no romper enlaces ya compartidos (Pages no redirige).
+for f in "$ROOT"/out/informes/OEP-informe-*.pdf; do cp "$f" "${f/OEP-informe/OPE-informe}"; done
 
 git clone -q --no-hardlinks "$ROOT" "$TMP/repo"
 cd "$TMP/repo"
