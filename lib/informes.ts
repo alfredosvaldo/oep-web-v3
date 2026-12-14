@@ -1,5 +1,5 @@
 /**
- * Informes trimestrales del OPE. Un informe = una entrada de REPORTS + sus CSV en
+ * Informes trimestrales del OEP. Un informe = una entrada de REPORTS + sus CSV en
  * public/data/informes/<slug>/ (los genera el pipeline R, un CSV por figura).
  * Para sumar un trimestre: copiar los CSV, agregar una entrada y correr scripts/build-report-pdf.sh.
  * Las cifras de los KPI salen de los CSV (components/InformeView.tsx); el texto es editorial.

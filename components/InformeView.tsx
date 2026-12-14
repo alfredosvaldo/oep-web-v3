@@ -13,7 +13,7 @@ const QR_SVG = fs.readFileSync(path.join(process.cwd(), 'public/media/qr-oep.svg
 
 const nf0 = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 1 });
-const FUENTE = { seia: 'Fuente: SEIA (SEA), base sin duplicados. Elaboración OPE.', sma: 'Fuente: SEIA (SEA) y SMA. Elaboración OPE.' };
+const FUENTE = { seia: 'Fuente: SEIA (SEA), base sin duplicados. Elaboración OEP.', sma: 'Fuente: SEIA (SEA) y SMA. Elaboración OEP.' };
 
 /** Lee un CSV largo (periodo,serie,valor) y devuelve los valores de una serie en orden de período. */
 function serie(slug: string, file: string, nombre: string): number[] {
