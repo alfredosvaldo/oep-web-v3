@@ -33,11 +33,33 @@ const SEMANTIC: Record<string, string> = {
   'Costo total (funding 50%)': INK,
   'Costo Realizado': '#0E9F6E', 'Costo Latente': '#C2703D',
   'Permisos Ambientales': INK, 'Permisos Sectoriales': '#C2703D',
-  'EPS a 18 meses (%)': '#0E9F6E',
+  'EPS a 18 meses (%)': '#1B2233',
+  'Permisos ambientales (en evaluación en el SEA)': INK, 'Permisos sectoriales (con RCA y sin inicio de obras)': '#C2703D',
+  'Después iniciaron obras': '#8FD0B4', 'Siguen sin iniciar obras': '#C2703D',
+  'RCA de menos de 1 año': '#E3B28E', 'RCA de 1 a 3 años': '#C2703D', 'RCA de 3 a 5 años': '#7A3B1A',
+  'Costo de espera de los proyectos que iniciaron obras': '#0E9F6E',
 };
 // Escala categórica (regiones, sectores): armónica con la marca, sin repetir tonos.
 const CATEGORICAL = ['#1B2233', '#C2703D', '#0E9F6E', '#5B7A99', '#D9B26F', '#7B5E8C'];
 const RESTO = '#C9D1D9';
+/**
+ * Regiones y sectores: cada nombre tiene SIEMPRE el mismo color y el mismo lugar en la pila en todos los gráficos
+ * (proyectos e inversión se leen en pares). El orden de esta lista es el orden de apilado.
+ */
+const ENTIDADES: [string, string][] = [
+  // regiones
+  ['Metropolitana', '#1B2233'], ['Valparaíso', '#D9B26F'], ["Libertador General Bernardo O'Higgins", '#7B5E8C'], ['Maule', '#B4412F'],
+  ['Biobío', '#8A9A5B'], ['Los Lagos', '#2F8F9D'], ['Antofagasta', '#C2703D'], ['Atacama', '#0E9F6E'], ['Magallanes y Antártica Chilena', '#5B7A99'],
+  ['Interregional', '#9A5830'], ['Tarapacá', '#4D7C5B'], ['Coquimbo', '#B07FA8'], ['La Araucanía', '#6B7E91'], ['Ñuble', '#E08E79'],
+  ['Los Ríos', '#3F6F8F'], ['Aysén', '#A59C7C'], ['Arica y Parinacota', '#8C6A5D'],
+  // sectores
+  ['Energía', '#1B2233'], ['Inmobiliarios', '#C2703D'], ['Minería', '#0E9F6E'], ['Saneamiento Ambiental', '#5B7A99'], ['Otros', '#D9B26F'],
+  ['Pesca y Acuicultura', '#7B5E8C'], ['Infraestructura Hidráulica', '#2F8F9D'], ['Infraestructura de Transporte', '#B4412F'],
+  ['Instalaciones fabriles varias', '#8A9A5B'], ['Agropecuario', '#9A5830'], ['Forestal', '#4D7C5B'], ['Equipamiento', '#B07FA8'],
+  ['Infraestructura Portuaria', '#6B7E91'], ['Infraestructura Energética', '#E08E79'],
+];
+const ENTIDAD_COLOR = new Map(ENTIDADES);
+const ENTIDAD_ORDEN = new Map(ENTIDADES.map(([n], i) => [n, i]));
 
 export type Tipo = 'bar' | 'line' | 'stacked';
 
@@ -46,7 +68,7 @@ export type Tipo = 'bar' | 'line' | 'stacked';
  * pipeline R, el mismo archivo que se ofrece como descarga.
  */
 export default function ReportChart({
-  src, titulo, tipo = 'bar', unidad = '', fuente, refLinea, refTexto, altura = 340, n, max, anchoPrint = 650,
+  src, titulo, tipo = 'bar', unidad = '', fuente, refLinea, refTexto, altura = 340, n, max, anchoPrint = 650, leer, etiquetas,
 }: {
   src: string; titulo: string; tipo?: Tipo; unidad?: string; fuente?: string;
   refLinea?: number; refTexto?: string; altura?: number;
@@ -56,13 +78,17 @@ export default function ReportChart({
   max?: number;
   /** Ancho (px) del gráfico en el PDF; los de panel triple usan menos. */
   anchoPrint?: number;
+  /** Explicación breve de cómo leer el gráfico (se imprime bajo el gráfico). */
+  leer?: string;
+  /** Valor sobre cada barra. */
+  etiquetas?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
   const [rows, setRows] = useState<string[][] | null>(null);
   const [tabla, setTabla] = useState(false);
   const [modoPrint, setModoPrint] = useState(false);
-  const altPrint = Math.round(altura * 0.66);
+  const altPrint = Math.max(138, Math.round(altura * 0.58)) + (anchoPrint < 300 ? 35 : 0);
   const url = `${BASE}/data/informes/${src}`;
 
   // El PDF se genera con ?print=1: los gráficos se dibujan ya al tamaño de la hoja.
@@ -84,15 +110,16 @@ export default function ReportChart({
       if (!series.has(s)) series.set(s, new Map());
       series.get(s)!.set(p, v === '' || v === 'NA' ? null : Number(v));
     }
-    // Apilados con muchas categorías (regiones, sectores): las 6 mayores y el resto agrupado.
+    // Apilados con muchas categorías (regiones, sectores): las 8 mayores y el resto agrupado, en orden fijo de apilado.
     // El CSV descargable conserva todas las categorías.
-    if (tipo === 'stacked' && series.size > 7) {
+    if (tipo === 'stacked' && series.size > 9) {
       const total = (m: Map<string, number | null>) => Array.from(m.values()).reduce<number>((a, v) => a + (v ?? 0), 0);
       const orden = Array.from(series.entries()).sort((a, b) => total(b[1]) - total(a[1]));
-      const agrupado = new Map<string, Map<string, number | null>>(orden.slice(0, 6));
+      const top = orden.slice(0, 8).sort((a, b) => (ENTIDAD_ORDEN.get(a[0]) ?? 99) - (ENTIDAD_ORDEN.get(b[0]) ?? 99));
+      const agrupado = new Map<string, Map<string, number | null>>(top);
       const resto = new Map<string, number | null>();
-      for (const p of periodos) resto.set(p, orden.slice(6).reduce((a, [, m]) => a + (m.get(p) ?? 0), 0));
-      agrupado.set(`Resto (${orden.length - 6})`, resto);
+      for (const p of periodos) resto.set(p, orden.slice(8).reduce((a, [, m]) => a + (m.get(p) ?? 0), 0));
+      agrupado.set(`Resto (${orden.length - 8})`, resto);
       return { periodos, series: agrupado, agrupa: true };
     }
     return { periodos, series, agrupa: false };
@@ -105,7 +132,7 @@ export default function ReportChart({
     const names = Array.from(series.keys());
     let libre = 0;
     const color = (name: string) =>
-      name.startsWith('Resto') ? RESTO : SEMANTIC[name] ?? CATEGORICAL[libre++ % CATEGORICAL.length];
+      name.startsWith('Resto') ? RESTO : SEMANTIC[name] ?? ENTIDAD_COLOR.get(name) ?? CATEGORICAL[libre++ % CATEGORICAL.length];
     const multi = names.length > 1;
     const ultimo = (nm: string) => { const v = periodos.map((p) => series.get(nm)!.get(p)).filter((x) => x != null) as number[]; return v.length ? v[v.length - 1] : 0; };
     const maxUltimo = Math.max(...names.map(ultimo));
@@ -136,7 +163,7 @@ export default function ReportChart({
         data: periodos,
         axisTick: { show: false },
         axisLine: { lineStyle: { color: 'rgba(27,34,51,.28)' } },
-        axisLabel: { fontFamily: MONO, fontSize: 11, color: MUTED, hideOverlap: true, margin: 10 },
+        axisLabel: { fontFamily: MONO, color: MUTED, interval: 0, rotate: periodos.length > 12 ? 60 : 0, fontSize: periodos.length > 12 ? 9 : 11, margin: 8 },
       },
       yAxis: {
         type: 'value',
@@ -159,7 +186,9 @@ export default function ReportChart({
         };
         return tipo === 'line'
           ? {
-              ...common, type: 'line', smooth: false, symbol: 'circle', symbolSize: 6, showSymbol: false,
+              ...common, type: 'line', smooth: false, symbol: 'circle', symbolSize: 6,
+              // trimestres sin dato (p. ej. sin inicios de obra EIA): se unen los puntos vecinos y se marcan los puntos reales
+              connectNulls: true, showSymbol: data.some((v) => v == null),
               lineStyle: { width: 2.6, color: c },
               // valor del último punto, directo sobre la línea
               endLabel: { show: true, formatter: (p: { value: number | null }) => (p.value == null ? '' : (Math.abs(p.value) < 20 ? nf : nf0).format(p.value)), fontFamily: MONO, fontSize: 11, fontWeight: 600, color: c, distance: 6, offset: multi ? [0, ultimo(nombre) === maxUltimo ? -7 : 7] : [0, 0] },
@@ -168,6 +197,7 @@ export default function ReportChart({
           : {
               ...common, type: 'bar', stack: tipo === 'stacked' ? 'total' : undefined, barMaxWidth: 26,
               itemStyle: { color: c, borderRadius: tipo === 'bar' ? [2, 2, 0, 0] : 0 },
+              label: etiquetas && tipo === 'bar' ? { show: true, position: 'top', fontFamily: MONO, fontSize: 11, color: INK, formatter: (p: { value: number | null }) => (p.value == null ? '' : (Math.abs(p.value) < 20 ? nf : nf0).format(p.value)) } : undefined,
               emphasis: { focus: 'series' },
             };
       }),
@@ -188,7 +218,7 @@ export default function ReportChart({
       chart.dispose();
       chartRef.current = null;
     };
-  }, [rows, tabla, periodos, series, tipo, unidad, refLinea, refTexto, altura, max, anchoPrint, altPrint, modoPrint]);
+  }, [rows, tabla, periodos, series, tipo, unidad, refLinea, refTexto, altura, max, anchoPrint, altPrint, modoPrint, etiquetas]);
 
   const png = () => {
     const d = chartRef.current?.getDataURL({ pixelRatio: 2, backgroundColor: '#fff' });
@@ -234,7 +264,11 @@ export default function ReportChart({
       ) : (
         <div key="grafico" ref={ref} style={{ height: modoPrint ? altPrint : altura, width: modoPrint ? anchoPrint : undefined, ['--alt-print' as string]: `${altPrint}px` }} role="img" aria-label={titulo} />
       )}
-      {(fuente || agrupa) && <p className="oep-source mt-2">{fuente}{agrupa && ' Se muestran las 6 categorías mayores; el CSV incluye todas.'}</p>}
+      <div className="fig-notes">
+        {leer && <p><b>Cómo leerlo.</b> {leer}</p>}
+        {fuente && <p><b>Fuente.</b> {fuente.replace(/^Fuente:\s*/i, '')}</p>}
+        {agrupa && <p><b>Nota.</b> Se muestran las 8 categorías mayores; el CSV incluye todas.</p>}
+      </div>
     </figure>
   );
 }

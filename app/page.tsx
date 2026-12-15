@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
+import FeaturedReport from '@/components/FeaturedReport';
 import HomeAtlas from '@/components/HomeAtlas';
 import SectorComparison from '@/components/SectorComparison';
 import TrendSection from '@/components/TrendSection';
@@ -68,6 +69,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <FeaturedReport />
         <HomeAtlas k={k} />
 
         {error && (

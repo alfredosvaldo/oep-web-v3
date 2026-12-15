@@ -3,7 +3,8 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
-import { REPORTS, type Informe } from '@/lib/informes';
+import FeaturedReport from '@/components/FeaturedReport';
+import { LATEST_REPORT, REPORTS, type Informe } from '@/lib/informes';
 
 export const metadata: Metadata = {
   title: 'Informes',
@@ -39,7 +40,7 @@ function FilaInforme({ inf }: { inf: Informe }) {
 }
 
 export default function Informes() {
-  const [destacado, ...resto] = REPORTS;
+  const resto = REPORTS.filter((inf) => inf.slug !== LATEST_REPORT.slug);
 
   return (
     <>
@@ -51,6 +52,12 @@ export default function Informes() {
             equipo del observatorio. Cada cifra sale del mismo pipeline reproducible que alimenta el
             resto del sitio.
           </PageHeader>
+          <p className="mt-4 text-[14px] text-oep-ink/70">
+            Complemento cualitativo:{' '}
+            <Link href="/encuesta/" className="underline underline-offset-4 hover:text-oep-emerald">
+              Panel de Expertos, encuesta trimestral →
+            </Link>
+          </p>
 
           {REPORTS.length === 0 ? (
             <div className="mt-10 border-t border-oep-line">
@@ -76,8 +83,9 @@ export default function Informes() {
               </p>
             </div>
           ) : (
-            <div className="mt-10 border-t border-oep-line">
-              {destacado && <FilaInforme inf={destacado} />}
+            <div className="mt-10">
+              <FeaturedReport />
+              <h2 className="oep-headline mt-12 border-b border-oep-line pb-4 text-[24px]">Informes anteriores</h2>
               {resto.map((inf) => (
                 <FilaInforme key={inf.slug} inf={inf} />
               ))}

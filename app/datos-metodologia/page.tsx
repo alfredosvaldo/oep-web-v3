@@ -8,6 +8,12 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import { CORTE } from '@/lib/corte';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Datos y metodología',
+  description: 'Fuentes, depuración y reglas del OEP para la base del SEIA: deduplicación, estados al corte, inversión declarada, tiempos de tramitación y descargas.',
+};
 
 const BLOQUES: { titulo: string; cuerpo: React.ReactNode }[] = [
   {
@@ -106,6 +112,14 @@ const BLOQUES: { titulo: string; cuerpo: React.ReactNode }[] = [
         Con la base depurada de los informes, <code className="font-mono text-[13px]">npm run build:data</code>{' '}
         regenera los 550 archivos de datos en segundos. Geografía de referencia: Natural Earth
         (dominio público).
+        <br />
+        <br />
+        Integrantes del Panel de Expertos: las bases de cada informe y sus versiones actualizadas
+        están disponibles en Excel en{' '}
+        <a className="underline" href="https://descargas.oep-chile.com" rel="noopener">
+          descargas.oep-chile.com
+        </a>{' '}
+        (acceso con correo autorizado).
       </>
     ),
   },

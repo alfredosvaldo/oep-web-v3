@@ -1,0 +1,1977 @@
+{
+ "2025-t3": {
+  "respuestas": 15,
+  "preguntas": [
+   {
+    "id": "q1",
+    "texto": "La institucionalidad de la ventanilla única del SEIA para la tramitación de todos los permisos relativos a aspectos ambientales ha sido un gran avance para el desarrollo del sistema de permisos en Chile.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 6
+     }
+    ],
+    "neto": 47
+   },
+   {
+    "id": "q2",
+    "texto": "El marco actual del SEIA logra un balance adecuado entre la protección al medioambiente y la viabilidad económica de los proyectos de inversión.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 0
+   },
+   {
+    "id": "q3",
+    "texto": "Las decisiones del comité de ministros responden más a consideraciones políticas que a un análisis riguroso de las reclamaciones presentadas.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 3
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 4
+     }
+    ],
+    "neto": 13
+   },
+   {
+    "id": "q4",
+    "texto": "¿Cuánto ha aumentado el costo de ingresar y tramitar un proyecto a través del SEIA?",
+    "escala": "aumento",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "0%",
+      "n": 0
+     },
+     {
+      "label": "10-30%",
+      "n": 3
+     },
+     {
+      "label": "40-60%",
+      "n": 5
+     },
+     {
+      "label": "70-90%",
+      "n": 5
+     },
+     {
+      "label": "100% o más",
+      "n": 2
+     }
+    ],
+    "neto": null
+   },
+   {
+    "id": "q5",
+    "texto": "El SEIA es solo el termómetro de una regulación medio ambiental que ha crecido sin considerar los efectos colaterales en otros aspectos de la sociedad, tales como la economía.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 10
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 53
+   },
+   {
+    "id": "q6",
+    "texto": "La reforma al SEIA que se tramita en el congreso subsana de manera importante las principales falencias del sistema.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 9
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 0
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -80
+   },
+   {
+    "id": "q7",
+    "texto": "El tiempo promedio que toma la obtención de una RCA es excesivo.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 4
+     }
+    ],
+    "neto": 53
+   },
+   {
+    "id": "q8",
+    "texto": "El tiempo promedio de la obtención de todos los permisos sectoriales es mayor que el tiempo promedio que toma la obtención de la RCA.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 4
+     }
+    ],
+    "neto": 47
+   },
+   {
+    "id": "q9",
+    "texto": "Los titulares de proyectos tienen responsabilidad importante en los tiempos de tramitación, ya que no presentan proyectos completos y de buen nivel.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 27
+   },
+   {
+    "id": "q10",
+    "texto": "Los mecanismos de participación ciudadana (PAC) son eficaces para incorporar las preocupaciones legítimas de las comunidades locales.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 20
+   },
+   {
+    "id": "q11",
+    "texto": "El mecanismo de Participación Ciudadana Anticipada (PACA) reduce los tiempos de tramitación de los proyectos, mejorando las presentaciones al sistema.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 9
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -47
+   },
+   {
+    "id": "q12",
+    "texto": "El proceso de consulta indígena (convenio 169) opera como un poder de veto de facto, otorgando a las comunidades un poder de negociación desproporcionado respecto a otros actores afectados por un proyecto.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 33
+   },
+   {
+    "id": "q13",
+    "texto": "Las exigencias de evaluación de los proyectos sometidos al SEA han aumentado significativamente durante la última década.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 8
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 6
+     }
+    ],
+    "neto": 93
+   },
+   {
+    "id": "q14",
+    "texto": "Es necesario revisar la pertinencia de las causales de ingreso de los proyectos al SEIA.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 6
+     }
+    ],
+    "neto": 67
+   },
+   {
+    "id": "q15",
+    "texto": "El diseño actual del Sistema SEIA promueve la judicialización de los proyectos.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 3
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 7
+     }
+    ],
+    "neto": 47
+   },
+   {
+    "id": "q16",
+    "texto": "El comité de ministros es una instancia que permite incorporar antecedentes sobre los beneficios de los proyectos, dando así una evaluación más integral.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 0
+   },
+   {
+    "id": "q17",
+    "texto": "El desempeño del SEA afecta de manera negativa al desarrollo y materialización de grandes inversiones.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 13
+   },
+   {
+    "id": "q18",
+    "texto": "El Sistema considera cada vez más pronunciamientos fuera de las atribuciones de los OAECA.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 11
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 60
+   },
+   {
+    "id": "q19",
+    "texto": "El SEA carece de los recursos necesarios para llevar a cabo en tiempo y forma los procesos de evaluación del SEIA.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 4
+     }
+    ],
+    "neto": 47
+   },
+   {
+    "id": "q20",
+    "texto": "Las guías del SEIA sobrepasan su mandato legal y agregan complejidad excesiva a la tramitación.",
+    "escala": "acuerdo",
+    "n": 15,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "De acuerdo",
+      "n": 8
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 47
+   }
+  ]
+ },
+ "2025-t4": {
+  "respuestas": 11,
+  "preguntas": [
+   {
+    "id": "q1",
+    "texto": "En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 6
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -9
+   },
+   {
+    "id": "q2",
+    "texto": "En este semestre, ¿percibe que la solicitud de aclaraciones (ICSARA) se ha utilizado para perfeccionar proyectos o para dilatar plazos de evaluación?",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 8
+     },
+     {
+      "label": "De acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -9
+   },
+   {
+    "id": "q3",
+    "texto": "¿Considera que las recientes decisiones del Comité de Ministros (o su inacción) en este semestre han aumentado o disminuido la certeza jurídica de las RCAs vigentes?",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 8
+     },
+     {
+      "label": "De acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 9
+   },
+   {
+    "id": "q4",
+    "texto": "¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?",
+    "escala": "aumento",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "0%",
+      "n": 4
+     },
+     {
+      "label": "10-30%",
+      "n": 5
+     },
+     {
+      "label": "40-60%",
+      "n": 2
+     },
+     {
+      "label": "70-90%",
+      "n": 0
+     },
+     {
+      "label": "100% o más",
+      "n": 0
+     }
+    ],
+    "neto": null
+   },
+   {
+    "id": "q5",
+    "texto": "En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 45
+   },
+   {
+    "id": "q6",
+    "texto": "Respecto al semestre anterior, ¿ha notado avances en la tramitación de derechos de aprovechamiento o traslados de puntos de captación?",
+    "escala": "acuerdo",
+    "n": 7,
+    "sinRespuesta": 4,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "De acuerdo",
+      "n": 0
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -29
+   },
+   {
+    "id": "q7",
+    "texto": "¿Ha detectado en este semestre algún cambio de criterio arbitrario en la entrega de permisos de edificación en comunas clave para la inversión?",
+    "escala": "acuerdo",
+    "n": 7,
+    "sinRespuesta": 4,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 14
+   },
+   {
+    "id": "q8",
+    "texto": "¿Ha percibido mejoras operativas en las plataformas digitales de tramitación (ej. SUPER) en este semestre?",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "De acuerdo",
+      "n": 3
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 0
+   },
+   {
+    "id": "q9",
+    "texto": "La coordinación entre los servicios evaluadores (OAECA) ha sido adecuada durante este semestre.",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 6
+     },
+     {
+      "label": "De acuerdo",
+      "n": 0
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": -27
+   },
+   {
+    "id": "q10",
+    "texto": "En lo que lleva del semestre, cree que han habia aumento en las obligaciones de las evaluaciones ambientales.",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 18
+   },
+   {
+    "id": "q11",
+    "texto": "Recientemente, la Ministra del MMA señaló en el DF que el proyecto Dominga 'no se ha vuelto a evaluar', sugiriendo que persiste la incertidumbre sobre el riesgo al Archipiélago de Humboldt. ¿Cuán de acuerdo está usted con que estas declaraciones gene",
+    "escala": "acuerdo",
+    "n": 11,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 8
+     }
+    ],
+    "neto": 82
+   }
+  ]
+ },
+ "2026-t1": {
+  "respuestas": 12,
+  "preguntas": [
+   {
+    "id": "q1",
+    "texto": "En los últimos seis meses, el clima general de inversión en Chile ha mejorado.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 67
+   },
+   {
+    "id": "q2",
+    "texto": "El sistema de permisos y autorizaciones sectoriales en Chile contenido en la nueva Ley 21.770 LMAS (Sept. 2025) permite planificar inversiones a mediano plazo con un grado de certeza razonable",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 6
+     },
+     {
+      "label": "De acuerdo",
+      "n": 3
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 17
+   },
+   {
+    "id": "q3",
+    "texto": "En los últimos seis meses, la brecha entre anuncios de inversión y ejecución efectiva de proyectos se ha reducido.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 7
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -8
+   },
+   {
+    "id": "q4",
+    "texto": "La incertidumbre regulatoria es actualmente el principal obstáculo para materializar proyectos de inversión en Chile.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 3
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Otra",
+      "n": 1
+     }
+    ],
+    "neto": 9
+   },
+   {
+    "id": "q5",
+    "texto": "En el último semestre, ha aumentado la probabilidad de cambios regulatorios que afecten proyectos que actualmente se encuentran “en carpeta”.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 33
+   },
+   {
+    "id": "q6",
+    "texto": "En los últimos seis meses, la discusión política sobre cómo destrabar proyectos de inversión se ha vuelto más consensuada.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 42
+   },
+   {
+    "id": "q7",
+    "texto": "La polarización política está aumentando la incertidumbre para decisiones de inversión de largo plazo.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 25
+   },
+   {
+    "id": "q8",
+    "texto": "El riesgo de judicialización/controversia institucional es hoy un factor determinante en decisiones de inversión.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 8
+   },
+   {
+    "id": "q9",
+    "texto": "El escenario macro vigente para 2026 sugiere un impulso de inversión más transversal entre sectores que en 2025.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "De acuerdo",
+      "n": 9
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 100
+   },
+   {
+    "id": "q10",
+    "texto": "Las medidas administrativas de corto plazo pueden ayudar con el stock de proyectos, sin embargo, las medidas estructurales para mejorar el sistema necesitan un acuerdo más transversal.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 7
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 83
+   },
+   {
+    "id": "q11",
+    "texto": "Las señales públicas enfocadas en la urgencia de la reactivación económica y el fomento al empleo generan presión sobre la autonomía técnica de los evaluadores del del SEA y de los servicios sectoriales.\"",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 25
+   },
+   {
+    "id": "q12",
+    "texto": "Con las herramientas administrativas vigentes, la meta de avanzar en la resolución de proyectos por US$ 16.000 millones actualmente pendientes en la Dirección Ejecutiva del SEA y el Comité de Ministros es realista en el corto plazo.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 4
+     }
+    ],
+    "neto": 33
+   }
+  ]
+ },
+ "2026-t2": {
+  "respuestas": 12,
+  "preguntas": [
+   {
+    "id": "q1",
+    "texto": "En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -8
+   },
+   {
+    "id": "q2",
+    "texto": "La mayor frecuencia de sesiones del Comité de Ministros durante este semestre ha contribuido positivamente a despejar la incertidumbre sobre proyectos con recursos de reclamación pendientes.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 5
+     }
+    ],
+    "neto": 83
+   },
+   {
+    "id": "q3",
+    "texto": "¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 7
+     },
+     {
+      "label": "De acuerdo",
+      "n": 0
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -42
+   },
+   {
+    "id": "q4",
+    "texto": "En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",
+    "escala": "probabilidad",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Baja",
+      "n": 2
+     },
+     {
+      "label": "Moderada",
+      "n": 5
+     },
+     {
+      "label": "Alta",
+      "n": 3
+     },
+     {
+      "label": "Muy alta",
+      "n": 1
+     },
+     {
+      "label": "Otra",
+      "n": 1
+     }
+    ],
+    "neto": null
+   },
+   {
+    "id": "q5",
+    "texto": "¿La implementación de la Ley Marco de Autorizaciones Sectoriales (LMAS) está generando avances concretos y perceptibles en la tramitación de los permisos asociados a los proyectos que acompaña?",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 5
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -33
+   },
+   {
+    "id": "q6",
+    "texto": "¿Cómo evalúa la coordinación entre los servicios evaluadores (OAECA) durante este semestre?",
+    "escala": "calidad",
+    "n": 11,
+    "sinRespuesta": 1,
+    "opciones": [
+     {
+      "label": "Mala",
+      "n": 0
+     },
+     {
+      "label": "Regular",
+      "n": 6
+     },
+     {
+      "label": "Buena",
+      "n": 5
+     },
+     {
+      "label": "Muy buena",
+      "n": 0
+     }
+    ],
+    "neto": null
+   },
+   {
+    "id": "q7",
+    "texto": "En lo que lleva del semestre, ¿Cree que ha habido un aumento en las obligaciones de las evaluaciones ambientales?.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 7
+     },
+     {
+      "label": "De acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": -8
+   },
+   {
+    "id": "q8",
+    "texto": "El desempeño regulatorio del SEIA durante el último semestre ha permitido a los titulares de proyectos anticipar con mayor certeza los plazos y resultados de la evaluación ambiental.",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "De acuerdo",
+      "n": 5
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 17
+   },
+   {
+    "id": "q9",
+    "texto": "En su Cuenta Pública del 1 de junio de 2026, el Presidente Kast informó que el Comité de Ministros sesionó 7 veces en 75 días, desbloqueando proyectos por más de US$7.000 MM en recursos de reclamación. Existe una cartera de 389 proyectos por US$89.000 MM actualmente en el SEIA. ¿Cuán de acuerdo está con que el ritmo actual del Comité de Ministros es compatible con una evaluación ambiental de calidad que otorgue certeza jurídica duradera a los proyectos aprobados?",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 58
+   },
+   {
+    "id": "q10",
+    "texto": "El 14 de mayo de 2026, el Segundo Tribunal Ambiental anuló la RCA del proyecto de expansión de Collahuasi (US$3.200 MM), ratificada por el Comité de Ministros en 2023 y en fase avanzada de construcción. El fallo ordenó retrotraer la evaluación al ICE por deficiencias en la línea de base del medio humano indígena y del componente marino. ¿Cuán de acuerdo está con que este fallo revela una brecha estructural del SEIA en el tratamiento del medio humano indígena, que ningún proceso de agilización regulatoria resuelve por sí solo?",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 6
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": -17
+   },
+   {
+    "id": "q11",
+    "texto": "El proyecto de ley que modifica la Ley 19.300 discutido en la Cámara propone reducir de dos años a seis meses el plazo para solicitar la invalidación administrativa de permisos ambientales, integrar PAS al SEIA e introducir mecanismos de restitución de costos al titular cuando una RCA es anulada judicialmente. Expertos de la Universidad de Chile y UDP han alertado que la reforma podría vulnerar el principio de no regresión ambiental. ¿Cuán de acuerdo está con que el proyecto de modificación de la Ley 19.300 en su versión actual logra un equilibrio adecuado entre eficiencia en la tramitación y resguardo de los estándares ambientales?",
+    "escala": "acuerdo",
+    "n": 12,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 42
+   }
+  ]
+ },
+ "2026-t3": {
+  "respuestas": 8,
+  "preguntas": [
+   {
+    "id": "q1",
+    "texto": "En los últimos seis meses, la implementación de la Ley 21.770 (LMAS) ha reducido efectivamente los plazos de los permisos sectoriales que enfrentan los proyectos.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -50
+   },
+   {
+    "id": "q2",
+    "texto": "En los últimos seis meses, la Oficina de Autorizaciones Sectoriales e Inversión (OASI) ha mejorado la coordinación entre servicios en la tramitación de proyectos.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 25
+   },
+   {
+    "id": "q3",
+    "texto": "La etapa posterior a la RCA (permisos sectoriales hasta el inicio de obras) es hoy un obstáculo mayor para materializar inversiones que la evaluación ambiental en el SEIA.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 0
+   },
+   {
+    "id": "q4",
+    "texto": "Obtener una RCA favorable entrega hoy certeza suficiente para adoptar la decisión final de inversión.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 7
+     },
+     {
+      "label": "De acuerdo",
+      "n": 0
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": 13
+   },
+   {
+    "id": "q5",
+    "texto": "Chile ha perdido atractivo frente a países de la región, como Argentina o Perú, como destino de inversión minera y energética.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 6
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": 75
+   },
+   {
+    "id": "q6",
+    "texto": "El mecanismo de indemnización a inversionistas propuesto por RCA anuladas judicialmente reduce el riesgo percibido de invertir en Chile.",
+    "escala": "acuerdo",
+    "n": 7,
+    "sinRespuesta": 1,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 4
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 0
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -86
+   },
+   {
+    "id": "q7",
+    "texto": "El mecanismo de indemnización por RCA anuladas propuesto debilita los incentivos a realizar evaluaciones ambientales rigurosas",
+    "escala": "acuerdo",
+    "n": 7,
+    "sinRespuesta": 1,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 0
+     }
+    ],
+    "neto": -57
+   },
+   {
+    "id": "q8",
+    "texto": "La mayor celeridad del Comité de Ministros ha aumentado el riesgo de judicialización posterior de los proyectos destrabados.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 1
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 1
+     }
+    ],
+    "neto": -12
+   },
+   {
+    "id": "q9",
+    "texto": "Fallos que anulan RCA de proyectos en construcción, como el caso Collahuasi, elevan de manera persistente la prima de riesgo exigida a proyectos en Chile.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 2
+     },
+     {
+      "label": "De acuerdo",
+      "n": 4
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 75
+   },
+   {
+    "id": "q10",
+    "texto": "La propuesta de alzar los umbrales de ingreso al SEIA para proyectos mineros e inmobiliarios reducirá de manera significativa plazos y costos sin aumentar la conflictividad.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 3
+     },
+     {
+      "label": "De acuerdo",
+      "n": 2
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 2
+     }
+    ],
+    "neto": 38
+   },
+   {
+    "id": "q11",
+    "texto": "El reemplazo de permisos sectoriales por declaraciones juradas es compatible con una fiscalización efectiva por parte del Estado.",
+    "escala": "acuerdo",
+    "n": 8,
+    "sinRespuesta": 0,
+    "opciones": [
+     {
+      "label": "Totalmente en desacuerdo",
+      "n": 0
+     },
+     {
+      "label": "En desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "Ni de acuerdo ni en desacuerdo",
+      "n": 1
+     },
+     {
+      "label": "De acuerdo",
+      "n": 3
+     },
+     {
+      "label": "Totalmente de acuerdo",
+      "n": 3
+     }
+    ],
+    "neto": 63
+   }
+  ]
+ }
+}

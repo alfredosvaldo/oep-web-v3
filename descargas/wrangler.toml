@@ -1,0 +1,21 @@
+name = "oep-descargas"
+main = "worker.js"
+compatibility_date = "2026-09-24"
+# Only the custom domain, which Cloudflare Access protects; a workers.dev URL would bypass it.
+workers_dev = false
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "oep-descargas"
+
+[[routes]]
+pattern = "descargas.oep-chile.com"
+custom_domain = true
+
+[vars]
+# From Zero Trust > Access > Applications > descargas.oep-chile.com (fill in after creating the app).
+ACCESS_TEAM = "ancient-wood-5711"   # ancient-wood-5711.cloudflareaccess.com
+ACCESS_AUD = "cae8f9d4eb9468f69aaf4937cf1d00f71d862f04b85ec2dcbab15690e444f13b"    # Access app "descargas" AUD tag
+
+[observability]
+enabled = true

@@ -9,3 +9,6 @@ next-env.d.ts
 
 # Fuente con datos crudos: no se versiona (el pipeline la requiere localmente)
 *.xlsx
+
+# Estado local de wrangler
+.wrangler/

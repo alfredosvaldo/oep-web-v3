@@ -6,7 +6,7 @@ set -euo pipefail
 SLUG="${1:-2026-t3}"
 BASE="${2:-http://127.0.0.1:3003}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/public/informes/OPE-informe-$(echo "$SLUG" | tr 't' 'T').pdf"
+OUT="$ROOT/public/informes/OEP-informe-$(echo "$SLUG" | tr 't' 'T').pdf"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 mkdir -p "$ROOT/public/informes"
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=20000 \

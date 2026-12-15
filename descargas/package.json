@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test_worker.mjs", "deploy": "npx --yes wrangler@4.138.0 deploy" }
+}

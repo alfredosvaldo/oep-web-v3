@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     default: 'OEP · Observatorio Económico de Permisos',
     template: '%s · OEP',
   },
+  alternates: { canonical: './' },
   description:
     `${CORTE.expedientes} proyectos y US$ ${CORTE.inversionBn} BN declarados ante el SEIA desde 1993, convertidos en inteligencia económica abierta.`,
   openGraph: {
