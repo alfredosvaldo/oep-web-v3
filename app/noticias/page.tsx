@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const laTerceraUrl = 'https://www.latercera.com/opinion/noticia/los-bronces-y-su-impacto-en-la-agilizacion-de-permisos/';
-const previewUrl3 = `${basePath}/noticias/la-tercera-los-bronces-2026-12-24.jpg`;
+const previewUrl3 = `${basePath}/noticias/la-tercera-los-bronces-2026-12-24.jpg?v=1`; // ponytail: ?v=1 bypasses a 404 Cloudflare cached during deploy
 const pdfUrl2 = `${basePath}/noticias/el-mercurio-permisologia-2027-2026-11-02.pdf`;
 const previewUrl2 = `${basePath}/noticias/el-mercurio-permisologia-2027-2026-11-02.jpg`;
 const pdfUrl = `${basePath}/noticias/el-mercurio-record-inversion-seia-2026-09-26.pdf`;
