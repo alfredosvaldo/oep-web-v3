@@ -125,6 +125,22 @@ const BLOQUES: { titulo: string; cuerpo: React.ReactNode }[] = [
   },
 ];
 
+const DATASET_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Base depurada de proyectos del SEIA (OEP)',
+  description: `Registro depurado de los ${money(kpis.totales.proyectos)} proyectos presentados al Sistema de Evaluación de Impacto Ambiental (SEIA) de Chile entre ${kpis.totales.anio_ini} y ${kpis.totales.anio_fin}: región, sector, titular, estado, inversión declarada, empleo declarado y días de tramitación, con deduplicación y estados al corte. Corte de datos: ${kpis.actualizado}.`,
+  url: 'https://oep-chile.com/datos-metodologia/',
+  inLanguage: 'es-CL',
+  keywords: ['SEIA', 'evaluación ambiental', 'permisos', 'inversión', 'Chile', 'RCA'],
+  spatialCoverage: { '@type': 'Place', name: 'Chile' },
+  temporalCoverage: `${kpis.totales.anio_ini}/${kpis.actualizado}`,
+  dateModified: kpis.actualizado,
+  isBasedOn: 'https://seia.sea.gob.cl/',
+  creator: { '@id': 'https://oep-chile.com/#organization' },
+  publisher: { '@id': 'https://oep-chile.com/#organization' },
+};
+
 export default function DatosMetodologia() {
   return (
     <>
@@ -157,6 +173,7 @@ export default function DatosMetodologia() {
         </div>
       </main>
       <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(DATASET_LD).replace(/</g, '\\u003c') }} />
     </>
   );
 }

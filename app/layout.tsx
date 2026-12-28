@@ -24,6 +24,37 @@ const plexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+// '0,87' (billones) → '870' (mil millones): «BN» se lee como miles de millones en inglés.
+const inversionMM = Math.round(Number(CORTE.inversionBn.replace(',', '.')) * 1000).toLocaleString('es-CL');
+
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ResearchOrganization',
+      '@id': 'https://oep-chile.com/#organization',
+      name: 'Observatorio Económico de Permisos',
+      alternateName: 'OEP',
+      url: 'https://oep-chile.com/',
+      logo: 'https://oep-chile.com/icon.svg',
+      description:
+        'Observatorio que convierte el registro público del SEIA y los permisos sectoriales de Chile en indicadores abiertos sobre inversión, tiempos de tramitación, costo de la permisología y empleo.',
+      areaServed: { '@type': 'Country', name: 'Chile' },
+      founder: { '@type': 'Person', name: 'Jorge Valverde', jobTitle: 'Fundador y director ejecutivo' },
+      parentOrganization: { '@type': 'Organization', name: 'Paribus', url: 'https://paribus.cl/es' },
+      knowsAbout: ['SEIA', 'permisos ambientales', 'permisos sectoriales', 'permisología', 'inversión en Chile', 'evaluación ambiental'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://oep-chile.com/#website',
+      url: 'https://oep-chile.com/',
+      name: 'OEP · Observatorio Económico de Permisos',
+      inLanguage: 'es-CL',
+      publisher: { '@id': 'https://oep-chile.com/#organization' },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://oep-chile.com'),
   title: {
@@ -32,7 +63,7 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: './' },
   description:
-    `${CORTE.expedientes} proyectos y US$ ${CORTE.inversionBn} BN declarados ante el SEIA desde 1993, convertidos en inteligencia económica abierta.`,
+    `${CORTE.expedientes} proyectos y US$ ${inversionMM} mil millones declarados ante el SEIA desde 1993, convertidos en inteligencia económica abierta.`,
   openGraph: {
     type: 'website',
     locale: 'es_CL',
@@ -46,7 +77,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'OEP · Observatorio Económico de Permisos',
     description:
-      `${CORTE.expedientes} proyectos y US$ ${CORTE.inversionBn} BN declarados ante el SEIA desde 1993, convertidos en inteligencia económica abierta.`,
+      `${CORTE.expedientes} proyectos y US$ ${inversionMM} mil millones declarados ante el SEIA desde 1993, convertidos en inteligencia económica abierta.`,
     images: ['https://oep-chile.com/og.jpg'],
   },
 };
@@ -54,7 +85,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable}`}>
-      <body className="bg-oep-paper font-body text-oep-ink antialiased">{children}</body>
+      <body className="bg-oep-paper font-body text-oep-ink antialiased">
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
+      </body>
     </html>
   );
 }

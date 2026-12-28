@@ -3,10 +3,12 @@ import path from 'node:path';
 import type { MetadataRoute } from 'next';
 import { LATEST_REPORT, REPORTS } from '@/lib/informes';
 import { ENCUESTAS } from '@/lib/encuestas';
+import { CORTE } from '@/lib/corte';
 
 const BASE = 'https://oep-chile.com';
-const LAST_MODIFIED = new Date('2026-09-04');
-const NEWS_LAST_MODIFIED = new Date('2026-09-29');
+// Datos: cambian con cada corte mensual (CORTE.fecha = 'dd.mm.aaaa').
+const LAST_MODIFIED = new Date(CORTE.fecha.split('.').reverse().join('-'));
+const NEWS_LAST_MODIFIED = new Date('2026-12-24'); // actualizar al sumar una noticia
 const REPORT_LAST_MODIFIED = new Date('2026-11-02');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
