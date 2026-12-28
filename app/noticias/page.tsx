@@ -11,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const laTerceraUrl = 'https://www.latercera.com/opinion/noticia/los-bronces-y-su-impacto-en-la-agilizacion-de-permisos/';
+const previewUrl3 = `${basePath}/noticias/la-tercera-los-bronces-2026-12-24.jpg`;
 const pdfUrl2 = `${basePath}/noticias/el-mercurio-permisologia-2027-2026-11-02.pdf`;
 const previewUrl2 = `${basePath}/noticias/el-mercurio-permisologia-2027-2026-11-02.jpg`;
 const pdfUrl = `${basePath}/noticias/el-mercurio-record-inversion-seia-2026-09-26.pdf`;
@@ -27,6 +29,23 @@ export default function Noticias() {
           </PageHeader>
 
           <article className="mt-10 border-y border-oep-line py-8 lg:py-10">
+            <div className="grid gap-8 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
+              <a
+                href={laTerceraUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Abrir la columna en La Tercera"
+                className="group block overflow-hidden border border-oep-line bg-white"
+              >
+                <img
+                  src={previewUrl3}
+                  alt="Columna de Jorge Valverde en La Tercera: Los Bronces y su impacto en la agilización de permisos"
+                  width="1100"
+                  height="2428"
+                  className="h-auto w-full transition-opacity duration-nav group-hover:opacity-90"
+                />
+              </a>
+
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] uppercase tracking-[0.12em] text-oep-ink/55">
                 <span className="text-oep-copper-dark">Columna</span>
@@ -48,7 +67,7 @@ export default function Noticias() {
 
               <div className="mt-8">
                 <a
-                  href="https://www.latercera.com/opinion/noticia/los-bronces-y-su-impacto-en-la-agilizacion-de-permisos/"
+                  href={laTerceraUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex min-h-11 items-center justify-center rounded-md bg-oep-ink px-5 text-[14px] font-semibold text-white transition-colors duration-nav hover:bg-oep-emerald"
@@ -58,6 +77,7 @@ export default function Noticias() {
               </div>
 
               <p className="oep-source mt-6">Fuente: La Tercera, Opinión, jueves 24 de diciembre de 2026.</p>
+            </div>
             </div>
           </article>
 
