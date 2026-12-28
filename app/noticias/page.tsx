@@ -27,6 +27,41 @@ export default function Noticias() {
           </PageHeader>
 
           <article className="mt-10 border-y border-oep-line py-8 lg:py-10">
+            <div className="flex flex-col">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] uppercase tracking-[0.12em] text-oep-ink/55">
+                <span className="text-oep-copper-dark">Columna</span>
+                <span>La Tercera · Opinión</span>
+                <time dateTime="2026-12-24">24.12.2026</time>
+              </div>
+
+              <h2 className="oep-headline mt-5 max-w-3xl text-[clamp(28px,3.2vw,48px)] leading-[1.06]">
+                Los Bronces y su impacto en la agilización de permisos
+              </h2>
+
+              <p className="mt-6 max-w-2xl text-[16px] leading-7 text-oep-ink/70">
+                En una columna en La Tercera, Jorge Valverde, director ejecutivo del OEP, sostiene que el caso Los
+                Bronces muestra que el problema no fue la falta de exigencias previas, sino el cumplimiento posterior.
+                Plantea tres condiciones para que las declaraciones juradas de la nueva Ley Marco de Autorizaciones
+                Sectoriales funcionen: fiscalización efectiva, sanción oportuna y confianza según historial, junto con
+                publicar datos sobre las declaraciones recibidas, fiscalizadas y revocadas.
+              </p>
+
+              <div className="mt-8">
+                <a
+                  href="https://www.latercera.com/opinion/noticia/los-bronces-y-su-impacto-en-la-agilizacion-de-permisos/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center rounded-md bg-oep-ink px-5 text-[14px] font-semibold text-white transition-colors duration-nav hover:bg-oep-emerald"
+                >
+                  Leer columna en La Tercera
+                </a>
+              </div>
+
+              <p className="oep-source mt-6">Fuente: La Tercera, Opinión, jueves 24 de diciembre de 2026.</p>
+            </div>
+          </article>
+
+          <article className="mt-10 border-y border-oep-line py-8 lg:py-10">
             <div className="grid gap-8 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
               <figure>
                 <div className="aspect-video w-full overflow-hidden border border-oep-line bg-oep-ink">
