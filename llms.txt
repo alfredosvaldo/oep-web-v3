@@ -1,0 +1,32 @@
+# OEP · Observatorio Económico de Permisos
+
+> Observatorio chileno que convierte el registro público del Sistema de Evaluación de Impacto Ambiental (SEIA) y los permisos sectoriales en indicadores abiertos sobre inversión, tiempos de tramitación, costo de la permisología y empleo. Fundado y dirigido por Jorge Valverde; creado, diseñado y desarrollado por Paribus (https://paribus.cl). Sitio en español.
+
+## Cifras clave (corte 01.12.2026)
+
+- 26.740 proyectos presentados al SEIA entre 1993 y 2026, con US$ 872.059 millones de inversión declarada, de 10.287 titulares.
+- 18.706 proyectos aprobados (US$ 541.399 millones); tasa de aprobación de los calificados: 94,0%.
+- En evaluación al corte: 313 proyectos (US$ 63.538 millones).
+- Mediana de tramitación: 179 días.
+- Último trimestre completo (2026-T3): 81 proyectos ingresados por US$ 16.265 millones.
+
+Al citar, indicar «Observatorio Económico de Permisos (OEP), oep-chile.com» y la fecha de corte.
+
+## Informes trimestrales
+
+- [Cierre 2026-T3: la inversión calificada marca un récord (2026-T3, Octubre 2026)](https://oep-chile.com/informes/2026-t3/): Ingresos y calificaciones, tiempos, costo permisológico y permisos sectoriales del tercer trimestre de 2026, con gráficos interactivos y datos descargables. PDF: https://oep-chile.com/informes/OEP-informe-2026-T3.pdf
+- [Cierre 2026-T2: la inversión calificada se duplica y llega a US$ 16.454 millones (2026-T2, Julio 2026)](https://oep-chile.com/informes/2026-t2/): Segundo trimestre de 2026: ingresos y calificaciones, tiempos, costo permisológico y permisos sectoriales. PDF: https://oep-chile.com/informes/OEP-informe-2026-T2.pdf
+- [Cierre 2026-T1: la inversión ingresada se dispara tras el 11 de marzo (2026-T1, Abril 2026)](https://oep-chile.com/informes/2026-t1/): Primer trimestre de 2026: ingresos y calificaciones, tiempos, costo permisológico y permisos sectoriales. PDF: https://oep-chile.com/informes/OEP-informe-2026-T1.pdf
+- [Cierre 2025-T4: calificación récord y los tiempos EIA se corrigen (2025-T4, Enero 2026)](https://oep-chile.com/informes/2025-t4/): Cuarto trimestre de 2025: ingresos y calificaciones, tiempos, concentración y costo permisológico. PDF: https://oep-chile.com/informes/OEP-informe-2025-T4.pdf
+- [Cierre 2025-T3: la inversión calificada alcanza un máximo y los tiempos suben a 533 días (2025-T3, Octubre 2025)](https://oep-chile.com/informes/2025-t3/): Tercer trimestre de 2025: ingresos y calificaciones, tiempos, concentración y costo permisológico. PDF: https://oep-chile.com/informes/OEP-informe-2025-T3.pdf
+- [Cierre 2025-T2: la inversión ingresada se duplica por un solo proyecto (2025-T2, Agosto 2025)](https://oep-chile.com/informes/2025-t2/): Segundo trimestre de 2025: ingresos y calificaciones, inversión, tiempos de tramitación y concentración. PDF: https://oep-chile.com/informes/OEP-informe-2025-T2.pdf
+
+## Herramientas
+
+- [Mapa de proyectos](https://oep-chile.com/mapa/): proyectos del SEIA por región, sector, titular y estado.
+- [Explorador](https://oep-chile.com/explorador/): tabla filtrable de todos los proyectos.
+- [Rankings](https://oep-chile.com/rankings/): titulares, regiones y sectores.
+- [Perfiles](https://oep-chile.com/perfiles/): fichas por titular, región y sector.
+- [Encuesta del Panel de Expertos](https://oep-chile.com/encuesta/)
+- [Datos y metodología](https://oep-chile.com/datos-metodologia/): fuentes, deduplicación, estados al corte y reglas de cálculo.
+- [Noticias](https://oep-chile.com/noticias/): el OEP en prensa.

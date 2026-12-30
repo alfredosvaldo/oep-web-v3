@@ -1,0 +1,56 @@
+pregunta,texto,respuesta,n
+q1,"En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",Totalmente en desacuerdo,1
+q1,"En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",En desacuerdo,2
+q1,"En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",Ni de acuerdo ni en desacuerdo,6
+q1,"En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",De acuerdo,2
+q1,"En comparación con el semestre anterior, ¿ha percibido una mayor diferencia en las exigencias de las Direcciones Regionales del SEA?",Totalmente de acuerdo,0
+q2,"En este semestre, ¿percibe que la solicitud de aclaraciones (ICSARA) se ha utilizado para perfeccionar proyectos o para dilatar plazos de evaluación?",Totalmente en desacuerdo,1
+q2,"En este semestre, ¿percibe que la solicitud de aclaraciones (ICSARA) se ha utilizado para perfeccionar proyectos o para dilatar plazos de evaluación?",En desacuerdo,1
+q2,"En este semestre, ¿percibe que la solicitud de aclaraciones (ICSARA) se ha utilizado para perfeccionar proyectos o para dilatar plazos de evaluación?",Ni de acuerdo ni en desacuerdo,8
+q2,"En este semestre, ¿percibe que la solicitud de aclaraciones (ICSARA) se ha utilizado para perfeccionar proyectos o para dilatar plazos de evaluación?",De acuerdo,1
+q2,"En este semestre, ¿percibe que la solicitud de aclaraciones (ICSARA) se ha utilizado para perfeccionar proyectos o para dilatar plazos de evaluación?",Totalmente de acuerdo,0
+q3,¿Considera que las recientes decisiones del Comité de Ministros (o su inacción) en este semestre han aumentado o disminuido la certeza jurídica de las RCAs vigentes?,Totalmente en desacuerdo,1
+q3,¿Considera que las recientes decisiones del Comité de Ministros (o su inacción) en este semestre han aumentado o disminuido la certeza jurídica de las RCAs vigentes?,En desacuerdo,0
+q3,¿Considera que las recientes decisiones del Comité de Ministros (o su inacción) en este semestre han aumentado o disminuido la certeza jurídica de las RCAs vigentes?,Ni de acuerdo ni en desacuerdo,8
+q3,¿Considera que las recientes decisiones del Comité de Ministros (o su inacción) en este semestre han aumentado o disminuido la certeza jurídica de las RCAs vigentes?,De acuerdo,1
+q3,¿Considera que las recientes decisiones del Comité de Ministros (o su inacción) en este semestre han aumentado o disminuido la certeza jurídica de las RCAs vigentes?,Totalmente de acuerdo,1
+q4,¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?,0%,4
+q4,¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?,10-30%,5
+q4,¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?,40-60%,2
+q4,¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?,70-90%,0
+q4,¿Percibe que los tiempos de suspensión solicitados por los servicios o titulares han aumentado en este semestre?,100% o más,0
+q5,"En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",Totalmente en desacuerdo,1
+q5,"En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",En desacuerdo,0
+q5,"En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",Ni de acuerdo ni en desacuerdo,4
+q5,"En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",De acuerdo,6
+q5,"En este semestre, ¿cómo evalúa la probabilidad de que una Resolución de Calificación Ambiental (RCA) favorable sea objeto de reclamos o acciones judiciales que requieran una modificación sustancial del proyecto o una paralización?",Totalmente de acuerdo,0
+q6,"Respecto al semestre anterior, ¿ha notado avances en la tramitación de derechos de aprovechamiento o traslados de puntos de captación?",Totalmente en desacuerdo,2
+q6,"Respecto al semestre anterior, ¿ha notado avances en la tramitación de derechos de aprovechamiento o traslados de puntos de captación?",En desacuerdo,0
+q6,"Respecto al semestre anterior, ¿ha notado avances en la tramitación de derechos de aprovechamiento o traslados de puntos de captación?",Ni de acuerdo ni en desacuerdo,5
+q6,"Respecto al semestre anterior, ¿ha notado avances en la tramitación de derechos de aprovechamiento o traslados de puntos de captación?",De acuerdo,0
+q6,"Respecto al semestre anterior, ¿ha notado avances en la tramitación de derechos de aprovechamiento o traslados de puntos de captación?",Totalmente de acuerdo,0
+q7,¿Ha detectado en este semestre algún cambio de criterio arbitrario en la entrega de permisos de edificación en comunas clave para la inversión?,Totalmente en desacuerdo,1
+q7,¿Ha detectado en este semestre algún cambio de criterio arbitrario en la entrega de permisos de edificación en comunas clave para la inversión?,En desacuerdo,0
+q7,¿Ha detectado en este semestre algún cambio de criterio arbitrario en la entrega de permisos de edificación en comunas clave para la inversión?,Ni de acuerdo ni en desacuerdo,4
+q7,¿Ha detectado en este semestre algún cambio de criterio arbitrario en la entrega de permisos de edificación en comunas clave para la inversión?,De acuerdo,2
+q7,¿Ha detectado en este semestre algún cambio de criterio arbitrario en la entrega de permisos de edificación en comunas clave para la inversión?,Totalmente de acuerdo,0
+q8,¿Ha percibido mejoras operativas en las plataformas digitales de tramitación (ej. SUPER) en este semestre?,Totalmente en desacuerdo,1
+q8,¿Ha percibido mejoras operativas en las plataformas digitales de tramitación (ej. SUPER) en este semestre?,En desacuerdo,2
+q8,¿Ha percibido mejoras operativas en las plataformas digitales de tramitación (ej. SUPER) en este semestre?,Ni de acuerdo ni en desacuerdo,5
+q8,¿Ha percibido mejoras operativas en las plataformas digitales de tramitación (ej. SUPER) en este semestre?,De acuerdo,3
+q8,¿Ha percibido mejoras operativas en las plataformas digitales de tramitación (ej. SUPER) en este semestre?,Totalmente de acuerdo,0
+q9,La coordinación entre los servicios evaluadores (OAECA) ha sido adecuada durante este semestre.,Totalmente en desacuerdo,1
+q9,La coordinación entre los servicios evaluadores (OAECA) ha sido adecuada durante este semestre.,En desacuerdo,3
+q9,La coordinación entre los servicios evaluadores (OAECA) ha sido adecuada durante este semestre.,Ni de acuerdo ni en desacuerdo,6
+q9,La coordinación entre los servicios evaluadores (OAECA) ha sido adecuada durante este semestre.,De acuerdo,0
+q9,La coordinación entre los servicios evaluadores (OAECA) ha sido adecuada durante este semestre.,Totalmente de acuerdo,1
+q10,"En lo que lleva del semestre, cree que han habia aumento en las obligaciones de las evaluaciones ambientales.",Totalmente en desacuerdo,1
+q10,"En lo que lleva del semestre, cree que han habia aumento en las obligaciones de las evaluaciones ambientales.",En desacuerdo,2
+q10,"En lo que lleva del semestre, cree que han habia aumento en las obligaciones de las evaluaciones ambientales.",Ni de acuerdo ni en desacuerdo,3
+q10,"En lo que lleva del semestre, cree que han habia aumento en las obligaciones de las evaluaciones ambientales.",De acuerdo,4
+q10,"En lo que lleva del semestre, cree que han habia aumento en las obligaciones de las evaluaciones ambientales.",Totalmente de acuerdo,1
+q11,"Recientemente, la Ministra del MMA señaló en el DF que el proyecto Dominga 'no se ha vuelto a evaluar', sugiriendo que persiste la incertidumbre sobre el riesgo al Archipiélago de Humboldt. ¿Cuán de acuerdo está usted con que estas declaraciones gene",Totalmente en desacuerdo,1
+q11,"Recientemente, la Ministra del MMA señaló en el DF que el proyecto Dominga 'no se ha vuelto a evaluar', sugiriendo que persiste la incertidumbre sobre el riesgo al Archipiélago de Humboldt. ¿Cuán de acuerdo está usted con que estas declaraciones gene",En desacuerdo,0
+q11,"Recientemente, la Ministra del MMA señaló en el DF que el proyecto Dominga 'no se ha vuelto a evaluar', sugiriendo que persiste la incertidumbre sobre el riesgo al Archipiélago de Humboldt. ¿Cuán de acuerdo está usted con que estas declaraciones gene",Ni de acuerdo ni en desacuerdo,0
+q11,"Recientemente, la Ministra del MMA señaló en el DF que el proyecto Dominga 'no se ha vuelto a evaluar', sugiriendo que persiste la incertidumbre sobre el riesgo al Archipiélago de Humboldt. ¿Cuán de acuerdo está usted con que estas declaraciones gene",De acuerdo,2
+q11,"Recientemente, la Ministra del MMA señaló en el DF que el proyecto Dominga 'no se ha vuelto a evaluar', sugiriendo que persiste la incertidumbre sobre el riesgo al Archipiélago de Humboldt. ¿Cuán de acuerdo está usted con que estas declaraciones gene",Totalmente de acuerdo,8
