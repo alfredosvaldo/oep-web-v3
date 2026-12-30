@@ -11,6 +11,10 @@ export const metadata: Metadata = {
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const pdfUrl5 = `${basePath}/noticias/el-mercurio-ingreso-proyectos-seia-2026-12-29.pdf`;
+const previewUrl5 = `${basePath}/noticias/el-mercurio-ingreso-proyectos-seia-2026-12-29.jpg`;
+const pdfUrl4 = `${basePath}/noticias/el-mercurio-los-bronces-inversion-record-2026-12-22.pdf`;
+const previewUrl4 = `${basePath}/noticias/el-mercurio-los-bronces-inversion-record-2026-12-22.jpg`;
 const laTerceraUrl = 'https://www.latercera.com/opinion/noticia/los-bronces-y-su-impacto-en-la-agilizacion-de-permisos/';
 const previewUrl3 = `${basePath}/noticias/la-tercera-los-bronces-2026-12-24.jpg?v=1`; // ponytail: ?v=1 bypasses a 404 Cloudflare cached during deploy
 const pdfUrl2 = `${basePath}/noticias/el-mercurio-permisologia-2027-2026-11-02.pdf`;
@@ -27,6 +31,71 @@ export default function Noticias() {
           <PageHeader kicker="Noticias" titulo="OEP en la conversación pública" meta="prensa y apariciones">
             Selección de entrevistas, menciones y análisis del observatorio publicados en medios.
           </PageHeader>
+
+          <article className="mt-10 border-y border-oep-line py-8 lg:py-10">
+            <div className="grid gap-8 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
+              <a
+                href={pdfUrl5}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Abrir la página de El Mercurio en PDF"
+                className="group block overflow-hidden border border-oep-line bg-white"
+              >
+                <img
+                  src={previewUrl5}
+                  alt="Portada de Economía y Negocios de El Mercurio con el reportaje sobre la caída en el ingreso de proyectos al SEIA"
+                  width="1100"
+                  height="1424"
+                  className="h-auto w-full transition-opacity duration-nav group-hover:opacity-90"
+                />
+              </a>
+
+              <div className="flex flex-col">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] uppercase tracking-[0.12em] text-oep-ink/55">
+                  <span className="text-oep-copper-dark">En prensa</span>
+                  <span>El Mercurio · Economía y Negocios</span>
+                  <time dateTime="2026-12-29">29.12.2026</time>
+                </div>
+
+                <h2 className="oep-headline mt-5 max-w-3xl text-[clamp(28px,3.2vw,48px)] leading-[1.06]">
+                  Los proyectos de inversión que inician su evaluación disminuyen, pese a montos récord de 2026
+                </h2>
+
+                <p className="mt-6 max-w-2xl text-[16px] leading-7 text-oep-ink/70">
+                  El Mercurio revisa el contraste entre el récord de inversión aprobada en el SEIA y la caída en el número de proyectos que ingresan a evaluación: 266 entre enero y septiembre, frente a 475 en todo 2025. Jorge Valverde, fundador del OEP, lo lee como una señal de menor optimismo de los inversionistas y lo vincula con los datos de inversión trimestral del Banco Central.
+                </p>
+
+                <blockquote className="mt-7 max-w-2xl border-l-2 border-oep-emerald pl-5">
+                  <p className="font-display text-[22px] font-semibold leading-8 tracking-tight text-oep-ink">
+                    “Estas cifras son preocupantes, porque revelan un menor optimismo por parte de los inversionistas, ya que la entrada de proyectos da cuenta de las expectativas sobre el futuro”.
+                  </p>
+                  <footer className="mt-3 font-mono text-[12px] uppercase tracking-[0.1em] text-oep-ink/55">
+                    Jorge Valverde · fundador del OEP
+                  </footer>
+                </blockquote>
+
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a
+                    href={pdfUrl5}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center rounded-md bg-oep-ink px-5 text-[14px] font-semibold text-white transition-colors duration-nav hover:bg-oep-emerald"
+                  >
+                    Leer artículo en PDF
+                  </a>
+                  <a
+                    href={pdfUrl5}
+                    download
+                    className="text-[14px] font-semibold text-oep-ink underline decoration-oep-line underline-offset-4 hover:text-oep-emerald"
+                  >
+                    Descargar · 1 página
+                  </a>
+                </div>
+
+                <p className="oep-source mt-6">Fuente: El Mercurio, Economía y Negocios, martes 29 de diciembre de 2026.</p>
+              </div>
+            </div>
+          </article>
 
           <article className="mt-10 border-y border-oep-line py-8 lg:py-10">
             <div className="grid gap-8 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
@@ -78,6 +147,71 @@ export default function Noticias() {
 
               <p className="oep-source mt-6">Fuente: La Tercera, Opinión, jueves 24 de diciembre de 2026.</p>
             </div>
+            </div>
+          </article>
+
+          <article className="mt-10 border-y border-oep-line py-8 lg:py-10">
+            <div className="grid gap-8 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
+              <a
+                href={pdfUrl4}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Abrir la página de El Mercurio en PDF"
+                className="group block overflow-hidden border border-oep-line bg-white"
+              >
+                <img
+                  src={previewUrl4}
+                  alt="Página B3 de Economía y Negocios de El Mercurio sobre la paralización de Los Bronces y el récord de inversión aprobada"
+                  width="1100"
+                  height="1557"
+                  className="h-auto w-full transition-opacity duration-nav group-hover:opacity-90"
+                />
+              </a>
+
+              <div className="flex flex-col">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] uppercase tracking-[0.12em] text-oep-ink/55">
+                  <span className="text-oep-copper-dark">En prensa</span>
+                  <span>El Mercurio · Economía y Negocios</span>
+                  <time dateTime="2026-12-22">22.12.2026</time>
+                </div>
+
+                <h2 className="oep-headline mt-5 max-w-3xl text-[clamp(28px,3.2vw,48px)] leading-[1.06]">
+                  Paralización de Los Bronces: expertos ven impacto acotado en crecimiento mensual, pero advierten sobre efectos indirectos
+                </h2>
+
+                <p className="mt-6 max-w-2xl text-[16px] leading-7 text-oep-ink/70">
+                  En la cobertura de El Mercurio sobre la paralización temporal de Los Bronces, Jorge Valverde, fundador del OEP, cuantifica el costo de un mes de detención en producción de cobre y recaudación fiscal. La misma página aborda el récord de casi US$ 60 mil millones en inversiones con aprobación ambiental en 2026 y cuándo se notarán en el empleo.
+                </p>
+
+                <blockquote className="mt-7 max-w-2xl border-l-2 border-oep-emerald pl-5">
+                  <p className="font-display text-[22px] font-semibold leading-8 tracking-tight text-oep-ink">
+                    “Unos US$ 184 millones en cobre que no se produce... el Estado dejaría de recaudar aproximadamente US$ 60 millones”.
+                  </p>
+                  <footer className="mt-3 font-mono text-[12px] uppercase tracking-[0.1em] text-oep-ink/55">
+                    Jorge Valverde · fundador del OEP
+                  </footer>
+                </blockquote>
+
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a
+                    href={pdfUrl4}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center rounded-md bg-oep-ink px-5 text-[14px] font-semibold text-white transition-colors duration-nav hover:bg-oep-emerald"
+                  >
+                    Leer artículo en PDF
+                  </a>
+                  <a
+                    href={pdfUrl4}
+                    download
+                    className="text-[14px] font-semibold text-oep-ink underline decoration-oep-line underline-offset-4 hover:text-oep-emerald"
+                  >
+                    Descargar · 2 páginas
+                  </a>
+                </div>
+
+                <p className="oep-source mt-6">Fuente: El Mercurio, Economía y Negocios, martes 22 de diciembre de 2026.</p>
+              </div>
             </div>
           </article>
 
