@@ -659,6 +659,7 @@ const [cy, cm, cd] = CONTROL.corte.split('-');
 await writeFile(path.join(ROOT, 'lib/corte.generated.json'), JSON.stringify({
   periodo: lastQ.periodo,
   rango: `1993–${cy}`,
+  anioFin: kpis.totales.anio_fin,
   fecha: `${cd}.${cm}.${cy}`,
   expedientes: projects.length.toLocaleString('es-CL'),
   inversionBn: (totalMmu / 1e6).toFixed(2).replace('.', ','),

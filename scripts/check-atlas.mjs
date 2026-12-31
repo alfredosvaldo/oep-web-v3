@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
-const require=createRequire(import.meta.url);
-const source=ts.transpileModule(readFileSync('lib/atlas.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const require=createRequire(new URL('../lib/atlas.ts',import.meta.url)); // lib/atlas.ts importa ./corte.generated.json
+const source=ts.transpileModule(readFileSync('lib/atlas.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true,target:ts.ScriptTarget.ES2020}}).outputText;
 const module={exports:{}};new Function('module','exports','require',source)(module,module.exports,require);
 const {DEFAULT,readFilters,paramsFor,filterProjects,metrics,normalize}=module.exports;
 const read=f=>JSON.parse(readFileSync(`public/data/${f}`,'utf8'));
@@ -21,6 +21,7 @@ const projects=index.rows.map(r=>{
 });
 for(const file of chunks)for(const p of read(file))assert.equal(lookup[p.id],file);
 for(const [dim,list] of Object.entries(index.entities))assert.equal(new Set(list.map(e=>e.key)).size,list.length,`${dim}: unique entity keys`);
+assert.equal(DEFAULT.to,Math.max(...projects.map(p=>p.a)),'el último año del filtro sale de los datos');
 const qualified=filterProjects(projects,DEFAULT);assert.equal(qualified.length,Q);assert.equal(filterProjects(projects,{...DEFAULT,status:'evaluation'}).length,full.filter(p=>p.eg==='En evaluación').length);assert.equal(filterProjects(projects,{...DEFAULT,status:'approved'}).length,K.aprobados.proyectos);assert.equal(metrics(projects).mapped,N);assert.equal(summary.projects.length,Q);
 assert.ok(Math.abs(metrics(qualified).investment-metrics(summary.projects).investment)<1e-7);
 for(const dim of ['region','sector','titular'])for(const entity of read(`agg/${dim}.json`).items){const list=filterProjects(projects,{...DEFAULT,status:'all',[dim]:entity.slug});const m=metrics(list);assert.equal(m.count,entity.proyectos,entity.nombre);assert.ok(Math.abs(m.investment-entity.inversion_mmu)<1e-6,entity.nombre);}
