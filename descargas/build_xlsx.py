@@ -123,7 +123,8 @@ def figures_book(folder, files=None):
 def timing_tables(s, x, eval_from, eval_to, obra_from, obra_to):
     """Evaluación SEIA (por fecha de calificación) y RCA->inicio de obras (por fecha de inicio), todos los sectores."""
     e = s[s.estado.isin(DECIDED)].copy()
-    e['dias_evaluacion'] = (e.fecha_calificacion - e.fecha_presentacion).dt.days
+    # Diferencia de fechas calendario, igual que `dias` en SEIA_latest.json (03_controles.R): la hora de la base es ruido.
+    e['dias_evaluacion'] = (e.fecha_calificacion.dt.normalize() - e.fecha_presentacion.dt.normalize()).dt.days
     e = e[(e.dias_evaluacion >= 0) & e.fecha_calificacion.between(eval_from, eval_to)]
     e['meses_evaluacion'] = (e.dias_evaluacion / MES).round(1)
     o = x[(x.dias_rca_a_obras > 0) & x.fecha_calificacion.notna() & x.fecha_inicio_obras.between(obra_from, obra_to)].copy()

@@ -1,24 +1,23 @@
 #!/usr/bin/env node
 /**
  * OEP — Pipeline de datos (§2 del brief).
- * Lee la BASE DEPURADA mensual (BBDD SEA/SEIA/Mensuales/SEIA_sin_duplicados_latest.xlsx: salida del script 02,
- * mismo método que la carpeta trimestral, con dedup, región normalizada, estados corregidos y la columna de conciliación con SEA)
+ * Lee la BASE DEPURADA mensual normalizada (BBDD SEA/SEIA/Mensuales/SEIA_latest.json, que escribe 03_controles.R desde la
+ * salida del script 02: dedup, código de región, fechas AAAA-MM-DD, estado y fecha de calificación al corte, días de tramitación).
+ * El Atlas y las descargas leen el mismo archivo, así que una regla se cambia en un solo lugar.
  * → aplica limpieza de presentación → emite public/data/. El sitio y los informes usan el MISMO método y la misma base.
  * Falla en voz alta (exit 1) si el conteo de filas o los totales se alejan de los valores de control, que se calculan
  * aparte en R sobre df_sin_dup.csv (no con este script).
  */
-import pkg from 'xlsx';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const { readFile, utils } = pkg;
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 // Base mensual (mismo método que los informes; la escribe BBDD SEA/SEIA/Mensuales/_scripts/run_mensual.sh) y sus valores
 // de control calculados aparte en R (03_controles.R). Los informes trimestrales (public/data/informes/) no se tocan aquí.
 const MENSUAL = process.env.OEP_MENSUAL || path.resolve(ROOT, '../BBDD SEA /SEIA/Mensuales');  // OEP_MENSUAL: otra carpeta, p. ej. para validar contra un trimestre
-const SRC = path.join(MENSUAL, 'SEIA_sin_duplicados_latest.xlsx');
+const SRC = path.join(MENSUAL, 'SEIA_latest.json');
 const CONTROL = JSON.parse(readFileSync(path.join(MENSUAL, 'SEIA_latest_controles.json'), 'utf8'));
 const OUT = path.join(ROOT, 'public/data');
 
@@ -35,14 +34,8 @@ const slugify = (s) =>
 const round1 = (n) => Math.round(n * 10) / 10;
 const round2 = (n) => Math.round(n * 100) / 100;
 
-/** Excel serial (epoch 1899-12-30) → {iso, anio, trimestre}. Fracción = hora (ruido), se descarta. */
-function serialToDate(serial) {
-  if (typeof serial !== 'number' || !isFinite(serial) || serial <= 0) return null;
-  const ms = Math.floor(serial - 25569) * 86400000;
-  const d = new Date(ms);
-  if (isNaN(d.getTime())) return null;
-  return d;
-}
+/** 'AAAA-MM-DD' (así llegan las fechas desde R) → Date en UTC; cualquier otra cosa → null. */
+const isoDate = (s) => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00Z`) : null);
 const iso = (d) => d.toISOString().slice(0, 10);
 
 const median = (arr) => {
@@ -66,24 +59,16 @@ const REGIONES_16 = [
 ];
 const INTERREGIONAL = 'Interregional / Nacional';
 
-function normalizeRegion(raw) {
-  if (raw == null) return null;
-  const r = String(raw).trim();
-  if (r === 'Dirección Ejecutiva' || r === 'Interregional') return INTERREGIONAL;
-  const base = r.replace(/^Región\s+(?:(?:de|del|de la)\s+)?/i, '');
-  const alias = {
-    'Metropolitana de Santiago': 'Metropolitana',
-    'Magallanes y Antártica Chilena': 'Magallanes',
-    'Magallanes y de la Antártica Chilena': 'Magallanes',
-    'Aysén del General Carlos Ibáñez del Campo': 'Aysén',
-    'Los Lagos': 'Los Lagos',
-    'Los Ríos': 'Los Ríos',
-    'La Araucanía': 'La Araucanía',
-    "Libertador General Bernardo O'Higgins": "O'Higgins",
-  };
-  if (alias[base]) return alias[base];
-  if (REGIONES_16.includes(base)) return base;
-  throw new Error(`Región sin mapear: ${JSON.stringify(raw)}`);
+// Código INE de región que asigna R (03_controles.R; 0 = interregional) → nombre que muestra el sitio.
+const REGION_POR_CODIGO = {
+  15: 'Arica y Parinacota', 1: 'Tarapacá', 2: 'Antofagasta', 3: 'Atacama', 4: 'Coquimbo', 5: 'Valparaíso',
+  13: 'Metropolitana', 6: "O'Higgins", 7: 'Maule', 16: 'Ñuble', 8: 'Biobío', 9: 'La Araucanía', 14: 'Los Ríos',
+  10: 'Los Lagos', 11: 'Aysén', 12: 'Magallanes', 0: INTERREGIONAL,
+};
+function regionName(code) {
+  const name = REGION_POR_CODIGO[code];
+  if (!name) throw new Error(`Código de región sin nombre: ${JSON.stringify(code)}`);
+  return name;
 }
 
 /* ------------------------------------------------------------ regla 2: coordenadas */
@@ -181,8 +166,8 @@ function assertNear(label, actual, expected, tol = 0.01) {
 /* ================================================================== main */
 
 console.log('Leyendo', SRC);
-const wb = readFile(SRC);
-const raw = utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null });
+const { corte: corteBase, proyectos: raw } = JSON.parse(readFileSync(SRC, 'utf8'));
+if (corteBase !== CONTROL.corte) throw new Error(`La base (${corteBase}) y sus controles (${CONTROL.corte}) son de cortes distintos.`);
 console.log(`Filas crudas: ${raw.length}`);
 
 /* --- pase 1: limpieza fila a fila --- */
@@ -190,16 +175,13 @@ const projects = [];
 const titularGroups = new Map(); // key -> Map(displayCandidate -> count)
 
 for (const r of raw) {
-  const fp = serialToDate(r.fecha_presentacion);
-  const fc = serialToDate(r.fecha_calificacion);
-  let estado = String(r.estado ?? '').trim();
-  // Conciliación con SEA (script 01 de la carpeta trimestral): los proyectos que SEA tiene hoy En Calificación pero la base
-  // guardaba como Aprobado/Rechazado (reabiertos por recurso) se muestran En Calificación, igual que en el stock de los informes.
-  const reabierto = String(r.en_calificacion_al_corte).toUpperCase() === 'TRUE' && estado !== 'En Calificación' && estado !== 'En Admisión';
-  if (reabierto) estado = 'En Calificación'; // mientras está reabierto no tiene fecha de calificación vigente
+  const fp = isoDate(r.fecha_presentacion);
+  const fc = isoDate(r.fecha_calificacion);
+  // estado y fecha_calificacion vienen AL CORTE desde R: los reabiertos por recurso cuentan En Calificación (como en el stock
+  // de los informes) y lo que no tiene resolución vigente no trae fecha ni días, aunque SEA ya informe una Fecha Calificación.
+  const estado = String(r.estado ?? '').trim();
   const grupo = ESTADO_GRUPO[estado];
-  // Sin resolución (en evaluación o reabierto) no hay fecha ni duración, aunque SEA ya traiga Fecha Calificación (p. ej. votada sin RCA).
-  const sinResolucion = grupo === 'En evaluación';
+  if (grupo === 'En evaluación' && (fc || r.dias != null)) throw new Error(`Proyecto en evaluación con fecha de calificación: ${r.combined_numbers}`);
   if (!fp) throw new Error(`fecha_presentacion inválida en fila: ${JSON.stringify(r.nombre)}`);
   if (!grupo) throw new Error(`estado sin mapear: ${JSON.stringify(r.estado)}`);
 
@@ -214,7 +196,7 @@ for (const r of raw) {
     id: Number(String(r.combined_numbers).trim()),
     nombre: String(r.nombre ?? '').replace(/\s+/g, ' ').trim(),
     tipo: String(r.tipo ?? '').trim(),
-    region: normalizeRegion(r.region),
+    region: regionName(r.region_cod),
     comunas: r.comunas == null ? null : String(r.comunas).trim(),
     provincias: r.provincias == null ? null : String(r.provincias).trim(),
     tipologia: String(r.tipologia ?? '').trim(),
@@ -226,8 +208,8 @@ for (const r of raw) {
     trimestre: Math.floor(fp.getUTCMonth() / 3) + 1,
     estado,
     estado_grupo: grupo,
-    fecha_calificacion: fc && !sinResolucion ? iso(fc) : null,
-    dias_tramitacion: fc && !sinResolucion ? Math.round(Number(r.fecha_calificacion) - Number(r.fecha_presentacion)) : null,
+    fecha_calificacion: fc ? iso(fc) : null,
+    dias_tramitacion: fc ? r.dias : null,
     calificado: estado === 'Aprobado' || estado === 'Rechazado',
     sector: String(r.sector_productivo ?? '').trim(),
     coords: cleanCoords(r.latitud_punto_representativo, r.longitud_punto_representativo),
